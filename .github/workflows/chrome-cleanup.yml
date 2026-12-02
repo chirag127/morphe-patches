@@ -1,0 +1,32 @@
+name: Chrome cosmetic cleanup
+
+on:
+  push:
+    paths: ['chrome/**', '.github/workflows/chrome-cleanup.yml']
+  pull_request:
+    paths: ['chrome/**', '.github/workflows/chrome-cleanup.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: chrome/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - name: Require browser test files
+        run: test -n "$(find tests -name '*.test.js' -print -quit)"
+      - run: npm test
