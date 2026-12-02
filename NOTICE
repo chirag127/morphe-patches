@@ -1,6 +1,14 @@
 Morphe NOTICE
 =============
 
+Chrome integration
+------------------
+Chrome Kotlin patches and the runtime in extensions/chrome are from
+matthewclso/chrome-morphe, revision c927ce7593f3c80eabe8d58067feab7d02e7c0d8.
+Copyright (c) 2026 matthewclso, MIT licensed. See licenses/chrome-morphe-MIT.txt
+and licenses/chrome-morphe-NOTICE.txt. These notices are included in the bundle.
+Source reuse does not imply upstream endorsement of this combined bundle.
+
 7c. Project Name Restriction
 ----------------------------
 

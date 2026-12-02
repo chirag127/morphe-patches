@@ -21,8 +21,21 @@ the workspace submodule `repos/own/public/morphe-patches`.
   side-by-side installation, MicroG sign-in, password/autofill evidence, and
   remaining native-integration requirements.
 
-**Chrome status:** the companion is not a native Chrome `.mpp` patch. Full Chrome
-sync parity and an integrated patched Chrome APK have not been verified.
+The native source includes four patches reused from the MIT-licensed
+`matthewclso/chrome-morphe` revision `c927ce7593f3c80eabe8d58067feab7d02e7c0d8`:
+
+| Patch | Default | Purpose |
+| --- | --- | --- |
+| Chrome customization | Enabled | Settings, Incognito switch, remembered mode, black theme and bottom controls |
+| Android autofill | Disabled | System-provider autofill in regular tabs only |
+| MicroG sign-in | Disabled | Optional Morphe MicroG account integration |
+| Separate Chrome Morphe installation | Disabled | Side-by-side package identity; also a customization dependency |
+
+All four target **Chrome 153.0.8010.53 / 801005304 / ARM64** only.
+Customization includes separate installation as a dependency. Use Morphe MicroG
+7.1.1 or newer for sign-in and follow the linked upstream setup instructions.
+The cosmetic companion still requires a userscript host. A patched APK, device
+acceptance and full Chrome sync parity have not been verified here.
 
 ## What this is
 
@@ -137,15 +150,20 @@ The Truecaller stack is the most-tested surface in this bundle. All 21 patches a
 | Google News | `com.google.android.apps.magazines` | Ad-strip | Removes home-feed sponsored cards + article-body inline ads | STUB — fingerprints pending upstream |
 | GitHub Android | `com.github.android` | AMOLED palette override, comment-surface theme | Palette works; comment-surface fingerprint still drifting per version | WORKING (palette) / STUB (comment surface) |
 
-### YouTube on-top (Piko/Morphe base)
+### YouTube proposals (not implemented)
 
-These patches layer ON TOP of the existing YouTube patches from Piko or the Morphe base bundle. Do not enable them standalone — enable Piko's YouTube patches first, then these.
+These are unimplemented proposals, not working additions to a YouTube bundle.
+The like/dislike patches have empty execution bodies and are disabled by default.
+No upstream approval was verified for these three proposals. The previously
+linked [Rushi request #182](https://github.com/rushiforai/morphe-patches/issues/182)
+was withdrawn by its author and closed as not planned, with no maintainer comments.
+That closure does not establish that the author was blocked.
 
 | App | Package | Patches available | Notes | Status |
 |---|---|---|---|---|
-| YouTube | `com.google.android.youtube` | Like/dislike → auto-next | Long-press either to skip to next video | STUB — requesting upstream at Piko / Morphe / Rushi / Hoodle |
-| YouTube | `com.google.android.youtube` | Playlist download | Bulk-download a whole playlist via YT's own offline API | STUB — requesting upstream |
-| YouTube | `com.google.android.youtube` | Playlist total time | Sum of video durations in playlist header | STUB — requesting upstream |
+| YouTube | `com.google.android.youtube` | Like/dislike → auto-next | Proposed long-press action | STUB — no verified upstream approval |
+| YouTube | `com.google.android.youtube` | Playlist download | Proposed bulk offline download | NOT IMPLEMENTED — no verified upstream approval |
+| YouTube | `com.google.android.youtube` | Playlist total time | Proposed duration sum in playlist header | NOT IMPLEMENTED — no verified upstream approval |
 
 ### Social
 
@@ -231,6 +249,14 @@ This bundle subtrees 10 active upstream bundles under `upstream/` and layers our
 
 ---
 
+## Generated patch catalog
+
+Generated from the compiled bundle during release; inclusion is not device acceptance.
+
+<!-- PATCHES_START -->
+The next successful release build populates this catalog.
+<!-- PATCHES_END -->
+
 ## Building from source
 
 **Prerequisites**
@@ -291,7 +317,7 @@ val myFeaturePatch = bytecodePatch(
 
 **Fingerprints.** Prefer opcode-list fingerprints over string-literal fingerprints when possible — string literals get obfuscated across versions and break your patch on every app update; opcode lists are more stable.
 
-**Feature requests.** Parity FRs (features requested identically across multiple upstream bundles) are filed cross-bundle. The canonical body lives at [rushiranpise/morphe-patches#182](https://github.com/rushiranpise/morphe-patches/issues/182). If you want a new feature, file it upstream first — this repo prefers to consume upstream patches rather than fork them.
+**Feature requests.** Check the upstream's scope and existing issues before filing a focused request. The old cross-bundle request [#182](https://github.com/rushiforai/morphe-patches/issues/182) was withdrawn; it is not an active request or an approval.
 
 **Pull requests.** Prefixed conventional commits: `feat(<app>): add <patch>`, `fix(<app>): repair <patch> against <version>`, `chore(subtree): sync <upstream>`. One patch per PR. Include the target APK version + a before/after screenshot when the patch has visible UI effect.
 
@@ -321,7 +347,7 @@ Every upstream bundle we subtree, in reverse-dependency order:
 - **[bufferk/morphe-patches](https://github.com/bufferk/morphe-patches)** — 7 apps, Duolingo lineage. Super Max unlock originates here.
 - **[jkennethcarino/adobo](https://github.com/jkennethcarino/adobo)** — 7 apps, Reddit UX polish specialist. Old-Reddit-style patches for the modern Reddit app.
 - **[brosssh/morphe-patches](https://github.com/brosssh/morphe-patches)** — 6 apps, Instagram distraction-free specialist. Hide-reels, hide-stories, ghost-mode.
-- **[crimera/piko](https://github.com/crimera/piko)** — 4 apps, Twitter/X specialist. The gold-standard reference for Twitter patches; our YouTube on-top patches use Piko's plugin architecture.
+- **[crimera/piko](https://github.com/crimera/piko)** — 4 apps, Twitter/X specialist. Reference for Twitter patches; no YouTube base integration is established here.
 - **[binarymend/morphe-patches](https://github.com/binarymend/morphe-patches)** — generalist maintainer, wide but shallow coverage. Fingerprint-diversity source.
 - **[andronedev/morphe-patches](https://github.com/andronedev/morphe-patches)** — experimental patches, high-churn. Watched but not subtreed by default.
 - **[anddea/revanced-patches](https://github.com/anddea/revanced-patches)** — RVX active fork. Alternative lineage; watched for patches that ReVanced-mainline drops.

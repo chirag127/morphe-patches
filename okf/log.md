@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+* Integrated the four pinned MIT Chrome patches and runtime into the combined build; retained exact-target guards and licenses. Android acceptance remains unverified.
+
 * Corrected the workspace registration path to the existing flat public submodule.
 * Added Chrome source research and cosmetic-companion scope. Android installation and full sync remain unverified; no human verification is recorded.
 
