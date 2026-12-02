@@ -102,10 +102,13 @@ Before claiming this combined bundle works on the user's device:
    each sync data type on a connected Android device, including cold starts,
    updates, encrypted-data recovery and Incognito boundaries.
 
-No target APK or connected Android device was available in this session. No
-patched Chrome APK, full-sync certification or upstream pull request is
-claimed. Submit a focused upstream PR only after an independently tested
-integration exists and open/closed issues and PRs have been checked for duplicates.
+The exact target APK has now been patched and installed on Android 15 and 16
+emulators. Android 16 exposed the native settings and toolbar, but both original
+and patched Chrome suffered native crashes under ARM translation. See the
+[Android acceptance report](chrome-android-acceptance.md) for artifact identities,
+observations and remaining tests. Full-sync acceptance remains unverified.
+Submit a focused upstream PR only after an independently tested integration
+exists and open/closed issues and PRs have been checked for duplicates.
 
 ### Local build blocker
 
@@ -115,10 +118,11 @@ failed at `settings.gradle.kts:19`: plugin `app.morphe.patches:1.3.2` could not
 be resolved from the configured repositories. No Kotlin tests or Android bundle
 build completed locally. The earlier companion commit did compile in GitHub
 Actions; its release failed at missing README catalog markers, now restored.
-The documented JDK 21 and Android SDK prerequisites, plus
-working access to the Morphe GitHub Packages registry, are still needed for
-native verification. The resolution error alone does not identify whether the
-plugin version or registry credentials caused the failure.
+The integrated source subsequently compiled in GitHub Actions with plugin 1.3.4
+and patcher 1.14.1, and the tag-built v1.7.0 bundle was published. Android SDK
+tools were installed locally for actual APK patching and emulator testing. The
+earlier local resolution error alone does not identify whether the plugin version
+or registry credentials caused the failure.
 
 <footer class="hire-me">
   <h3>Hire me</h3>

@@ -1,0 +1,21 @@
+### api35-crash.txt
+12-02 21:57:18.600  3059  3059 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7d1155b4e9f0 in tid 3059 (hew.chrome.test), pid 3059 (hew.chrome.test)
+12-02 21:57:19.752  3105  3105 F DEBUG   : Cmdline: app.matthew.chrome.test
+12-02 21:57:19.753  3105  3105 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007d1155b4e9f0
+12-02 21:57:19.763  3105  3105 F DEBUG   :       #00 pc 0000000004b289f0  /data/app/~~JLHP6_PqA9LhnQMitsUW3g==/app.matthew.chrome.test-_X6RXxfAWItmdeWtZuM_Mw==/base.apk (offset 0xa5c000)
+12-02 21:57:19.785  3105  3105 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+12-02 21:58:30.100  4124  4124 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7d11578a79f0 in tid 4124 (.android.chrome), pid 4124 (.android.chrome)
+12-02 21:58:32.088  4235  4235 F DEBUG   : Cmdline: com.android.chrome
+12-02 21:58:32.089  4235  4235 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007d11578a79f0
+12-02 21:58:32.093  4235  4235 F DEBUG   :       #00 pc 0000000004b289f0  /data/app/~~oNiP35RNpKBkV42vDIQL5g==/com.android.chrome-H3FKh2CG-gyMhXeODiFsRQ==/base.apk (offset 0xf60000)
+12-02 21:58:32.132  4235  4235 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+### api36-patched-crash.txt
+12-02 22:06:50.509  3739  3762 F DEBUG   : Cmdline: app.matthew.chrome.test:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3
+12-02 22:06:50.515  3739  3762 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr --------
+12-02 22:06:50.522  3739  3762 F DEBUG   :       #00 pc 000000000008f808  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+12-02 22:06:50.523  3739  3762 F DEBUG   :       #01 pc 00000000003556d5  /system/lib64/libndk_translation.so (berberis_HandleNoExec+229) (BuildId: 2810e5b44895c4ea0b1ad6882ea73b73)
+### api36-control-crash.txt
+12-02 22:09:22.191  6278  6335 F DEBUG   : Cmdline: com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1
+12-02 22:09:22.192  6278  6335 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr --------
+12-02 22:09:22.194  6278  6335 F DEBUG   :       #00 pc 000000000008f808  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+24) (BuildId: fcb82240218d1473de1e3d2137c0be35)
+12-02 22:09:22.220  6278  6335 F DEBUG   :       #01 pc 00000000003556d5  /system/lib64/libndk_translation.so (berberis_HandleNoExec+229) (BuildId: 2810e5b44895c4ea0b1ad6882ea73b73)

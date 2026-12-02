@@ -2,6 +2,9 @@
 type: Reference
 description: Chrome cosmetic companion and native integration evidence boundaries.
 sources:
+  - id: acceptance
+    resource: https://github.com/chirag127/morphe-patches/blob/main/docs/chrome-android-acceptance.md
+    title: Exact-target Android emulator acceptance report
   - id: research
     resource: https://github.com/chirag127/morphe-patches/blob/main/docs/chrome-research.md
     title: Chrome source research
@@ -10,7 +13,7 @@ sources:
     title: Upstream account integration evidence
 generated:
   by: "opencode/gpt-6-astra"
-  at: "2026-12-02T15:32:21+00:00"
+  at: "2026-12-02T16:50:41+00:00"
 status: draft
 ---
 
@@ -26,8 +29,16 @@ The reviewed upstream documents MicroG sign-in and bookmark synchronization.
 This does not establish every Chrome sync feature or acceptance on this user's
 device. Android acceptance remains pending.[^upstream]
 
+The published v1.7.0 bundle was applied to the exact ARM64 APK and installed
+alongside original Chrome on Android 15 and 16 emulators. Selected native
+settings checks passed on Android 16. Both original and patched Chrome
+exhibited native crashes under ARM translation; full acceptance, authenticated
+sync, autofill boundaries and an actual Android userscript host remain
+unverified. See the [test report](../docs/chrome-android-acceptance.md).[^acceptance]
+
 [^research]: Chrome source research and integration boundary.
 [^upstream]: Upstream MicroG implementation and acceptance report.
+[^acceptance]: Local exact-target patching, emulator observations and blocked checks.
 
 <footer class="hire-me">
   <h3>Hire me</h3>
