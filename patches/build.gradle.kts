@@ -28,6 +28,12 @@ dependencies {
 }
 
 tasks {
+    processResources {
+        from(rootProject.file("licenses")) {
+            into("META-INF/licenses")
+        }
+    }
+
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 

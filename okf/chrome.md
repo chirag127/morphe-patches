@@ -10,20 +10,21 @@ sources:
     title: Upstream account integration evidence
 generated:
   by: "opencode/gpt-6-astra"
-  at: "2026-12-02T15:10:00Z"
+  at: "2026-12-02T15:32:21+00:00"
 status: draft
 ---
 
 # Chrome additions
 
-Chrome additions belong to this repository's `chrome/` directory. The cosmetic
+Native Chrome source is vendored under `patches/src/main/kotlin/app/matthew/`
+with its runtime under `extensions/chrome/`. The `chrome/` cosmetic
 companion complements DNS filtering through a userscript runtime; it is not a
 native Chrome APK patch. Research and integration limits are recorded in
 [the source review](../docs/chrome-research.md).[^research]
 
 The reviewed upstream documents MicroG sign-in and bookmark synchronization.
 This does not establish every Chrome sync feature or acceptance on this user's
-device. Native integration and Android acceptance remain pending.[^upstream]
+device. Android acceptance remains pending.[^upstream]
 
 [^research]: Chrome source research and integration boundary.
 [^upstream]: Upstream MicroG implementation and acceptance report.

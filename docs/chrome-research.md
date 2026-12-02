@@ -63,7 +63,7 @@ a supported Xposed environment or APK embedding; rootless embedding re-signs
 the APK and has documented sign-in limitations. A userscript companion must not
 be advertised as a completed rootless Chrome clone with full synchronization.
 
-## Using the existing native patches
+## Native source integration
 
 For the reviewed Chrome 153 build, the upstream Manager source is
 `https://github.com/matthewclso/chrome-morphe`. Select **Chrome customization**,
@@ -73,21 +73,29 @@ identity. Preserve the signing key for subsequent updates. Follow upstream's
 linked MicroG and autofill setup instructions; its accepted device is the S26,
 not this user's device.
 
-This is an upstream bundle, not a Chrome feature already included in this
-repository's `.mpp`. The cleanup companion also needs a userscript runtime.
+The four public patches and their dependencies are vendored unchanged from the
+pinned MIT source into `patches/src/main/kotlin/app/matthew/chrome/patches`.
+The runtime is in `extensions/chrome`, producing `extensions/chrome.mpe` inside
+this repository's single bundle. Original package identities and exact-target
+guards are retained. Licenses in `licenses/` are also bundled. The build uses
+Morphe plugin 1.3.4 and patcher 1.14.1 to match the source requirements.
+The release verification checks all four public names, defaults, exact target,
+runtime and licenses in the generated catalog/bundle. Source reuse does not
+imply upstream approval of this combined bundle.
+
+The cleanup companion still needs a userscript runtime.
 Installing Chrome customization alone does not install that runtime. Do not
 stack the Chrome 150 MonkeyScript clone patch onto the exact-build Chrome 153
 bundle: their composition has not been verified.
 
-## Native integration still required
+## Android acceptance still required
 
-Before including native Chrome hooks in this repository's single `.mpp`:
+Before claiming this combined bundle works on the user's device:
 
 1. Obtain the exact unmodified target APK/APKS and matching native libraries;
    record version, version code, ABI, signing identity and file digest.
-2. Reuse the chosen upstream package/sign-in/autofill hooks at a pinned revision,
-   retaining licenses. Resolve the current patcher API/version difference
-   before merging sources. Do not combine two independent clone patches.
+2. Apply the combined bundle to that exact target and inspect patch output.
+   Do not combine two independent clone patches.
 3. Add one page-injection hook with version-specific evidence, then exercise
    navigation, frames, private tabs, site exclusions and script cleanup.
 4. Build and patch the target. Verify installation alongside stock Chrome and
@@ -95,7 +103,7 @@ Before including native Chrome hooks in this repository's single `.mpp`:
    updates, encrypted-data recovery and Incognito boundaries.
 
 No target APK or connected Android device was available in this session. No
-native Chrome bundle, full-sync certification or upstream pull request is
+patched Chrome APK, full-sync certification or upstream pull request is
 claimed. Submit a focused upstream PR only after an independently tested
 integration exists and open/closed issues and PRs have been checked for duplicates.
 
@@ -105,7 +113,9 @@ The existing Gradle build was attempted on December 2, 2026 using the installed
 Android Studio JBR 25. Gradle 9.6.1 downloaded successfully, but configuration
 failed at `settings.gradle.kts:19`: plugin `app.morphe.patches:1.3.2` could not
 be resolved from the configured repositories. No Kotlin tests or Android bundle
-build completed. The documented JDK 21 and Android SDK prerequisites, plus
+build completed locally. The earlier companion commit did compile in GitHub
+Actions; its release failed at missing README catalog markers, now restored.
+The documented JDK 21 and Android SDK prerequisites, plus
 working access to the Morphe GitHub Packages registry, are still needed for
 native verification. The resolution error alone does not identify whether the
 plugin version or registry credentials caused the failure.

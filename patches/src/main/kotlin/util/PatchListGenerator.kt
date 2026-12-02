@@ -40,7 +40,8 @@ fun main() {
 private fun generatePatchList(version: String, patches: Set<Patch<*>>) {
     val listJson = File("../patches-list.json")
 
-    val patchesMap = patches.sortedBy { it.name }.map { patch ->
+    // Unnamed patches are implementation dependencies, not selectable catalog entries.
+    val patchesMap = patches.filter { it.name != null }.sortedBy { it.name }.map { patch ->
         JsonPatch(
             name = patch.name!!,
             description = patch.description,
