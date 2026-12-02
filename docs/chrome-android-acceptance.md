@@ -50,6 +50,19 @@ out additional patch defects. Android 16 later disappeared from ADB and its
 emulator process exited during the attempted Incognito-switch check; its host
 log contained SwiftShader warnings but did not establish the exit's cause.
 
+## Follow-up: Vulkan-disabled control
+
+The API 36 AVD was restarted with `-feature -Vulkan`, following the
+[Android emulator troubleshooting guidance](https://developer.android.com/studio/run/emulator-troubleshooting).
+After boot completed, the exact unmodified `com.android.chrome` was launched
+with an HTTPS URL. Its renderer again died with SIGSEGV / SEGV_ACCERR in
+`libndk_translation.so` (`berberis_HandleNoExec+229`).
+[Two bounded control crash excerpts](../chrome/android/evidence/2026-12-02/novulkan-control-crash.txt)
+record the result. System UI also displayed an unresponsive-app dialog.
+Disabling Vulkan did not provide a usable rendering baseline, so this attempt
+does not upgrade any blocked feature to PASS. No alternate connected ARM64
+machine or physical Android device was available.
+
 ## Feature results
 
 | Check | Status and scope |
