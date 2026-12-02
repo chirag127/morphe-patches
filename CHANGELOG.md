@@ -1,3 +1,22 @@
+## [1.7.0](https://github.com/chirag127/morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **build-and-release:** pass GITHUB_TOKEN to gradle for GH Packages auth ([e3ede07](https://github.com/chirag127/morphe-patches/commit/e3ede079dae15b8b4958fffdde34f3da2306fb92))
+* **ci:** pin apkeep to v1.0.0 direct binary (no .tar.gz in v1.0.0 release) ([1d916fa](https://github.com/chirag127/morphe-patches/commit/1d916fab7a2404bd69804e97a0b2bccfc66f8bb3))
+* **ci:** pin morphe-cli install to v1.10.0 asset on MorpheApp org ([85cdca1](https://github.com/chirag127/morphe-patches/commit/85cdca127fb282562f4c49c9a256e6532adb109b))
+* **ci:** resolve APKEditor URL dynamically + gate release on verify ([8fb094b](https://github.com/chirag127/morphe-patches/commit/8fb094b8753d13e08efb6056c1ddf46be1a07477))
+* **deps:** ignore @chirag127/* path deps in Dependabot ([53ac7c3](https://github.com/chirag127/morphe-patches/commit/53ac7c364181784509d3e5b065afd47ee72b27df))
+* **verify:** correct morphe-cli flag --output -> --out ([f726e71](https://github.com/chirag127/morphe-patches/commit/f726e7116bdfbe19da93b40ffb1020369150598e))
+* **verify:** drop invalid --abi flag from adb install ([f1e6234](https://github.com/chirag127/morphe-patches/commit/f1e6234953f4c87ca0f5974b0549a66358a4554a))
+* **verify:** install --abi x86_64 fallback + shell-parse safe grep ([712a2b7](https://github.com/chirag127/morphe-patches/commit/712a2b79aa289164964613984496a02fdc43230a))
+* **verify:** merge .xapk splits into standalone APK via APKEditor ([a77eee5](https://github.com/chirag127/morphe-patches/commit/a77eee5533d12eb2be13ae8b244fe738629fdb7b))
+
+### ✨ New Features
+
+* **chrome:** add tested DNS ad cosmetic companion and integration research ([1e32edb](https://github.com/chirag127/morphe-patches/commit/1e32edb4fd00fd14ca21ac22a98b8a2fe6664b9f))
+* **chrome:** integrate four upstream native patches in combined bundle ([ae3051d](https://github.com/chirag127/morphe-patches/commit/ae3051db2a15333ba23c86175df2c3396213388f))
+
 ## [1.6.0](https://github.com/chirag127/morphe-patches/compare/v1.5.1...v1.6.0) (2026-07-09)
 
 ### 🐛 Bug Fixes
