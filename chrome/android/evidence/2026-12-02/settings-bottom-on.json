@@ -1,0 +1,107 @@
+[
+  {
+    "text": "\u2039",
+    "content-desc": "Back",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[0,136][147,283]"
+  },
+  {
+    "text": "Morphe settings",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[147,171][559,248]"
+  },
+  {
+    "text": "Incognito address bar button",
+    "content-desc": "",
+    "checked": "true",
+    "enabled": "true",
+    "bounds": "[53,315][1027,462]"
+  },
+  {
+    "text": "Switch between regular and Incognito tabs from the address bar.",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,462][1027,617]"
+  },
+  {
+    "text": "Black mode",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,617][1027,764]"
+  },
+  {
+    "text": "Use pure black backgrounds with Chrome\u2019s dark theme.",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,764][1027,876]"
+  },
+  {
+    "text": "True bottom address bar",
+    "content-desc": "",
+    "checked": "true",
+    "enabled": "true",
+    "bounds": "[53,876][1027,1023]"
+  },
+  {
+    "text": "Keep the address bar, tab-view controls and tab search at the bottom.",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,1023][1027,1178]"
+  },
+  {
+    "text": "Tab picker",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,1178][1027,1325]"
+  },
+  {
+    "text": "Show a scrollable row of tab icons, titles and close buttons above the address bar.",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,1325][1027,1480]"
+  },
+  {
+    "text": "Remember last browsing mode",
+    "content-desc": "",
+    "checked": "true",
+    "enabled": "true",
+    "bounds": "[53,1480][1027,1627]"
+  },
+  {
+    "text": "Reopen Chrome and full-browser links in the mode you last used: regular or Incognito. Embedded browser windows keep their usual behavior.",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,1627][1027,1825]"
+  },
+  {
+    "text": "MicroG sign-in",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,1825][1027,1888]"
+  },
+  {
+    "text": "Install Morphe MicroG before signing in.",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,1888][1027,1981]"
+  },
+  {
+    "text": "ALLOW ACCOUNT ACCESS",
+    "content-desc": "",
+    "checked": "false",
+    "enabled": "true",
+    "bounds": "[53,1981][1027,2107]"
+  }
+]

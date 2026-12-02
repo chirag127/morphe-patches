@@ -2,6 +2,8 @@
 
 ## 2026-12-02
 
+* Recorded exact-target APK patching, side-by-side emulator installation and selected native settings checks. Both original and patched Chrome exhibited native crashes; full Android acceptance remains blocked. No human verification is recorded.
+
 * Integrated the four pinned MIT Chrome patches and runtime into the combined build; retained exact-target guards and licenses. Android acceptance remains unverified.
 
 * Corrected the workspace registration path to the existing flat public submodule.

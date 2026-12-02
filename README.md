@@ -34,8 +34,11 @@ The native source includes four patches reused from the MIT-licensed
 All four target **Chrome 153.0.8010.53 / 801005304 / ARM64** only.
 Customization includes separate installation as a dependency. Use Morphe MicroG
 7.1.1 or newer for sign-in and follow the linked upstream setup instructions.
-The cosmetic companion still requires a userscript host. A patched APK, device
-acceptance and full Chrome sync parity have not been verified here.
+The cosmetic companion still requires a userscript host. The exact APK was
+patched, signed and installed alongside stock Chrome on Android emulators.
+Selected native controls passed smoke checks, but both stock and patched Chrome
+encountered emulator native crashes. Full device acceptance and sync parity
+remain blocked; see the [Android test report](docs/chrome-android-acceptance.md).
 
 ## What this is
 
