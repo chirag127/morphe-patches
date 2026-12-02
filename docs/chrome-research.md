@@ -1,0 +1,126 @@
+# Chrome patch research and integration boundary
+
+Reviewed December 2, 2026. All Android app patches stay in this repository,
+registered once in the workspace at `repos/own/public/morphe-patches`.
+Chrome-specific additions live in `chrome/`; existing Kotlin patches remain in
+`patches/`. A source review is not device acceptance.
+
+## Existing projects to reuse
+
+| Project and reviewed revision | Existing functionality | Integration decision |
+| --- | --- | --- |
+| [matthewclso/chrome-morphe](https://github.com/matthewclso/chrome-morphe/tree/c927ce7593f3c80eabe8d58067feab7d02e7c0d8) | Exact-build Chrome customization, separate installation, optional MicroG sign-in and Android autofill | Preferred reference for native Chrome patches; do not reimplement its account and package hooks without a target APK and regression tests. |
+| [Alastor-Kaneki/Morphe-Patches](https://github.com/Alastor-Kaneki/Morphe-Patches/tree/b99843d5145c4ac8b8e3cf17d807dc8df5b96c9d) | MonkeyScript userscript manager and configurable Chrome clone identity | Candidate userscript host; reviewed source targets Chrome 150. Composition with the Chrome 153 patches above is unverified. |
+| [JingMatrix/ChromeXt](https://github.com/JingMatrix/ChromeXt/tree/b71fc3efba3f1cf7c42a37f561daa3bc1195bf19) | Userscripts, DevTools, manual cosmetic filters; Xposed/Vector and rootless LSPatch routes | Reuse its userscript host for the new cleanup companion. No ChromeXt source is vendored. |
+| [uazo/cromite](https://github.com/uazo/cromite/blob/master/docs/PATCHES.md) | Chromium source-patch collection, including browser filtering improvements | Architectural reference, not a drop-in Morphe APK patch or evidence of Google Sync parity. |
+
+The first three revisions were resolved through GitHub and their relevant
+README/source files read. Cromite was identified through web research; its
+implementation was not audited in this task. Current ReVanced source access
+returned HTTP 451 during research, so no claim is made about its current coverage.
+
+## What can actually be claimed about Chrome features
+
+The reviewed Chrome Morphe source supports **Chrome 153.0.8010.53**, version code
+**801005304**, **ARM64**, with package **`app.matthew.chrome.test`**. Upstream
+acceptance is on an unrooted Galaxy S26 / Android 16 / 4 KB pages. That does not
+establish compatibility with a Poco F7, other builds, or 16 KB pages.
+
+| Requirement | Evidence and remaining boundary |
+| --- | --- |
+| Install beside stock Chrome | Upstream documents a separate package, separate data, and same-key updates. No installation was performed here. |
+| Google sign-in | Upstream documents the optional MicroG sign-in patch with Morphe MicroG 7.1.1 or newer, account permission and explicit login/consent. |
+| Bookmark sync | Upstream records successful sign-in, encrypted-data verification and existing bookmarks appearing. |
+| Password viewing, saving and filling | Upstream records the protected Android Google Password Manager viewer and regular-tab Android autofill while signed in through MicroG. This is the system provider route, not restoration of Chrome's first-party password backend. |
+| Every Chrome sync feature | **Not established.** History, open tabs, settings, passwords across devices, custom passphrases, managed/supervised accounts and Wallet require individual end-to-end acceptance. |
+| Native account integration after arbitrary APK cloning | **Not established.** Renaming/re-signing changes the identity Google Play Services validates. MicroG integration is app-specific. |
+| DNS-blocked ad whitespace | The local companion targets marked ad containers in the page DOM. See [installation and tests](../chrome/README.md). |
+
+Primary evidence:
+
+- [MicroG implementation and acceptance](https://github.com/matthewclso/chrome-morphe/blob/c927ce7593f3c80eabe8d58067feab7d02e7c0d8/docs/MICROG.md)
+- [Android autofill acceptance and Incognito exclusions](https://github.com/matthewclso/chrome-morphe/blob/c927ce7593f3c80eabe8d58067feab7d02e7c0d8/docs/ANDROID_AUTOFILL.md)
+- [Chrome behavior contract](https://github.com/matthewclso/chrome-morphe/blob/c927ce7593f3c80eabe8d58067feab7d02e7c0d8/docs/BEHAVIOR_CONTRACT.md)
+- [ChromeXt rootless sign-in failure, issue 89](https://github.com/JingMatrix/ChromeXt/issues/89)
+
+## New work and reuse boundary
+
+DNS filtering stops selected network requests but does not remove the page's
+reserved layout. The additional code in `chrome/` supplies cosmetic cleanup
+through an existing userscript runtime. It does not duplicate a network blocker,
+change authentication, or provide a native `.mpp` injection hook. It uses
+script-owned state rather than writing ChromeXt's permanent cosmetic-filter
+store, so its controls can restore the page.
+
+ChromeXt already offers manual element selection through Eruda. Its
+`GM.ChromeXt.filters` API accepts CSS selectors and persists them per origin;
+adding a filter does not itself reapply filtering to the current document.
+The companion can use ordinary DOM APIs and GM storage/menu APIs instead.
+See [ChromeXt API source](https://github.com/JingMatrix/ChromeXt/blob/b71fc3efba3f1cf7c42a37f561daa3bc1195bf19/app/src/main/assets/GM.js).
+
+Stock Chrome does not run userscripts by itself. ChromeXt installation requires
+a supported Xposed environment or APK embedding; rootless embedding re-signs
+the APK and has documented sign-in limitations. A userscript companion must not
+be advertised as a completed rootless Chrome clone with full synchronization.
+
+## Using the existing native patches
+
+For the reviewed Chrome 153 build, the upstream Manager source is
+`https://github.com/matthewclso/chrome-morphe`. Select **Chrome customization**,
+plus **MicroG sign-in** and **Android autofill** if those integrations are wanted.
+The customization dependency supplies the separate `app.matthew.chrome.test`
+identity. Preserve the signing key for subsequent updates. Follow upstream's
+linked MicroG and autofill setup instructions; its accepted device is the S26,
+not this user's device.
+
+This is an upstream bundle, not a Chrome feature already included in this
+repository's `.mpp`. The cleanup companion also needs a userscript runtime.
+Installing Chrome customization alone does not install that runtime. Do not
+stack the Chrome 150 MonkeyScript clone patch onto the exact-build Chrome 153
+bundle: their composition has not been verified.
+
+## Native integration still required
+
+Before including native Chrome hooks in this repository's single `.mpp`:
+
+1. Obtain the exact unmodified target APK/APKS and matching native libraries;
+   record version, version code, ABI, signing identity and file digest.
+2. Reuse the chosen upstream package/sign-in/autofill hooks at a pinned revision,
+   retaining licenses. Resolve the current patcher API/version difference
+   before merging sources. Do not combine two independent clone patches.
+3. Add one page-injection hook with version-specific evidence, then exercise
+   navigation, frames, private tabs, site exclusions and script cleanup.
+4. Build and patch the target. Verify installation alongside stock Chrome and
+   each sync data type on a connected Android device, including cold starts,
+   updates, encrypted-data recovery and Incognito boundaries.
+
+No target APK or connected Android device was available in this session. No
+native Chrome bundle, full-sync certification or upstream pull request is
+claimed. Submit a focused upstream PR only after an independently tested
+integration exists and open/closed issues and PRs have been checked for duplicates.
+
+### Local build blocker
+
+The existing Gradle build was attempted on December 2, 2026 using the installed
+Android Studio JBR 25. Gradle 9.6.1 downloaded successfully, but configuration
+failed at `settings.gradle.kts:19`: plugin `app.morphe.patches:1.3.2` could not
+be resolved from the configured repositories. No Kotlin tests or Android bundle
+build completed. The documented JDK 21 and Android SDK prerequisites, plus
+working access to the Morphe GitHub Packages registry, are still needed for
+native verification. The resolution error alone does not identify whether the
+plugin version or registry credentials caused the failure.
+
+<footer class="hire-me">
+  <h3>Hire me</h3>
+  <p>Chirag Singhal — building free, open APIs and tools.</p>
+  <p class="hire-me__links">
+    <a href="mailto:chirag@oriz.in" class="hire-me__primary">chirag@oriz.in</a> ·
+    <a href="https://github.com/chirag127">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/chirag127/">LinkedIn</a> ·
+    <a href="https://x.com/singhal127">X</a> ·
+    <a href="https://www.youtube.com/@ChiragSinghal127">YouTube</a> ·
+    <a href="https://www.instagram.com/chiragsinghal127/">Instagram</a> ·
+    <a href="https://www.reddit.com/user/Far_Macaron_9910/">Reddit</a> ·
+    <a href="https://buymeacoffee.com/chirag127">Buy me a coffee</a>
+  </p>
+</footer>

@@ -1,0 +1,44 @@
+---
+type: Reference
+description: Chrome cosmetic companion and native integration evidence boundaries.
+sources:
+  - id: research
+    resource: https://github.com/chirag127/morphe-patches/blob/main/docs/chrome-research.md
+    title: Chrome source research
+  - id: upstream
+    resource: https://github.com/matthewclso/chrome-morphe/blob/c927ce7593f3c80eabe8d58067feab7d02e7c0d8/docs/MICROG.md
+    title: Upstream account integration evidence
+generated:
+  by: "opencode/gpt-6-astra"
+  at: "2026-12-02T15:10:00Z"
+status: draft
+---
+
+# Chrome additions
+
+Chrome additions belong to this repository's `chrome/` directory. The cosmetic
+companion complements DNS filtering through a userscript runtime; it is not a
+native Chrome APK patch. Research and integration limits are recorded in
+[the source review](../docs/chrome-research.md).[^research]
+
+The reviewed upstream documents MicroG sign-in and bookmark synchronization.
+This does not establish every Chrome sync feature or acceptance on this user's
+device. Native integration and Android acceptance remain pending.[^upstream]
+
+[^research]: Chrome source research and integration boundary.
+[^upstream]: Upstream MicroG implementation and acceptance report.
+
+<footer class="hire-me">
+  <h3>Hire me</h3>
+  <p>Chirag Singhal — building free, open APIs and tools.</p>
+  <p class="hire-me__links">
+    <a href="mailto:chirag@oriz.in" class="hire-me__primary">chirag@oriz.in</a> ·
+    <a href="https://github.com/chirag127">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/chirag127/">LinkedIn</a> ·
+    <a href="https://x.com/singhal127">X</a> ·
+    <a href="https://www.youtube.com/@ChiragSinghal127">YouTube</a> ·
+    <a href="https://www.instagram.com/chiragsinghal127/">Instagram</a> ·
+    <a href="https://www.reddit.com/user/Far_Macaron_9910/">Reddit</a> ·
+    <a href="https://buymeacoffee.com/chirag127">Buy me a coffee</a>
+  </p>
+</footer>

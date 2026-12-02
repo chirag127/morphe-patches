@@ -10,6 +10,20 @@
 
 > ⭐ If this bundle is useful, please **star the repo** — it helps others find it.
 
+## Chrome additions
+
+All Android app patches remain in this single repository. It is registered as
+the workspace submodule `repos/own/public/morphe-patches`.
+
+- [Chrome DNS-ad whitespace cleanup](chrome/README.md): an additional cosmetic
+  userscript for a compatible runtime, alongside your existing DNS filtering.
+- [Chrome patch research](docs/chrome-research.md): reviewed upstream projects,
+  side-by-side installation, MicroG sign-in, password/autofill evidence, and
+  remaining native-integration requirements.
+
+**Chrome status:** the companion is not a native Chrome `.mpp` patch. Full Chrome
+sync parity and an integrated patched Chrome APK have not been verified.
+
 ## What this is
 
 Unofficial Morphe/ReVanced-lineage patch bundle for ~30 Android apps, targeting Poco F7 (HyperOS 3 / Android 15) but device-agnostic across Android 12+. GPL-3.0-or-later.
@@ -321,3 +335,18 @@ Thanks to every maintainer above for the work they do in the open. Every patch i
 Issues, feature requests, or a request for access to the private releases repo: file a [GitHub issue](https://github.com/chirag127/morphe-patches/issues). Please include your Android version, device model, target app + version, and (for bug reports) a Morphe Manager log or `logcat` output around the crash.
 
 No email / no Telegram / no Discord — issues on this repo are the only support surface.
+
+<footer class="hire-me">
+  <h3>Hire me</h3>
+  <p>Chirag Singhal — building free, open APIs and tools.</p>
+  <p class="hire-me__links">
+    <a href="mailto:chirag@oriz.in" class="hire-me__primary">chirag@oriz.in</a> ·
+    <a href="https://github.com/chirag127">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/chirag127/">LinkedIn</a> ·
+    <a href="https://x.com/singhal127">X</a> ·
+    <a href="https://www.youtube.com/@ChiragSinghal127">YouTube</a> ·
+    <a href="https://www.instagram.com/chiragsinghal127/">Instagram</a> ·
+    <a href="https://www.reddit.com/user/Far_Macaron_9910/">Reddit</a> ·
+    <a href="https://buymeacoffee.com/chirag127">Buy me a coffee</a>
+  </p>
+</footer>
