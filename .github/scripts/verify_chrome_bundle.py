@@ -33,9 +33,14 @@ def verify(root: Path) -> None:
         raise ValueError(f"Expected one built bundle, found {len(bundles)}")
     with ZipFile(bundles[0]) as bundle:
         for path in ("extensions/chrome.mpe", "META-INF/licenses/chrome-morphe-MIT.txt",
-                     "META-INF/licenses/chrome-morphe-NOTICE.txt"):
+                     "META-INF/licenses/chrome-morphe-NOTICE.txt",
+                     "chrome/dns-ad-cleanup.user.js"):
             if not bundle.read(path):
                 raise ValueError(f"Empty bundle entry: {path}")
+        bundled = bundle.read("chrome/dns-ad-cleanup.user.js").decode("utf-8").replace("\r\n", "\n")
+        source = (root / "chrome/dns-ad-cleanup.user.js").read_text(encoding="utf-8")
+        if bundled != source:
+            raise ValueError("Bundled cleanup differs from the tested source")
     print(f"PASS: four exact-target Chrome patches, defaults, runtime and licenses in {bundles[0].name}")
 
 

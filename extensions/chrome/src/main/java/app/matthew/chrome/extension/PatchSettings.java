@@ -20,6 +20,7 @@ public final class PatchSettings {
     public static void initialize(Application app) {
         if (!app.getPackageName().equals(Application.getProcessName()) || preferences != null) return;
         preferences = app.getSharedPreferences("chrome_patch", Context.MODE_PRIVATE);
+        DnsCleanup.initialize(app);
         // Preserve an explicit opt-out when replacing the old always-private option.
         if (!preferences.contains(REMEMBER_MODE) && preferences.contains("incognito_default")) {
             preferences.edit().putBoolean(REMEMBER_MODE,

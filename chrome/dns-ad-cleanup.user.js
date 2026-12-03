@@ -16,6 +16,12 @@
 (() => {
   "use strict";
   if (window.top !== window.self || !/^https?:$/.test(location.protocol)) return;
+  // Native configuration is a lexical argument in an isolated world, never a
+  // page global or a Java bridge. Reject stale navigation before touching state.
+  const native = typeof __morpheDnsConfig === "object" ? __morpheDnsConfig : null;
+  if (native && (native.origin !== location.origin || native.private)) return;
+  const runtimeKey = "__morpheDnsCleanupV1";
+  if (native) globalThis[runtimeKey]?.dispose();
 
   const key = `dns-ad-cleanup:v1:${location.origin}`;
   const defaults = ["ins.adsbygoogle", "[data-ad-slot]", 'div[id^="div-gpt-ad-"]'];
@@ -48,9 +54,11 @@
 
   let state = { disabled: false, selectors: [] };
   try {
-    const saved = GM_getValue(key, null);
-    if (saved && typeof saved === "object" && Array.isArray(saved.selectors)) {
-      state = { disabled: saved.disabled === true, selectors: validate(saved.selectors.join("\n")) };
+    const saved = native ? native.state : GM_getValue(key, null);
+    if (saved && typeof saved === "object") {
+      // A malformed selector list must never undo an explicit site opt-out.
+      state.disabled = saved.disabled === true;
+      if (Array.isArray(saved.selectors)) state.selectors = validate(saved.selectors.join("\n"));
     }
   } catch (error) {
     console.warn("DNS Ad Whitespace Cleanup: ignoring invalid saved settings.", error);
@@ -86,6 +94,14 @@
     state = next;
     apply();
     return true;
+  }
+
+  if (native) {
+    globalThis[runtimeKey] = Object.freeze({
+      dispose() { observer.disconnect(); style.remove(); },
+    });
+    apply();
+    return;
   }
 
   GM_registerMenuCommand("DNS cleanup: toggle on/off for this site", () => {

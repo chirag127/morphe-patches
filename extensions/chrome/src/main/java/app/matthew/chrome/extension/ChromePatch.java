@@ -67,7 +67,13 @@ public final class ChromePatch {
             }
         });
         toggle.setOnLongClickListener(v -> {
-            activity.startActivity(new Intent(activity, MorpheSettingsActivity.class));
+            if (CleanupBridge.isPatched()) {
+                new AlertDialog.Builder(activity).setItems(new String[]{"DNS cleanup for this site", "Morphe settings"},
+                        (dialog, choice) -> {
+                            if (choice == 0) DnsCleanup.show(activity);
+                            else activity.startActivity(new Intent(activity, MorpheSettingsActivity.class));
+                        }).show();
+            } else activity.startActivity(new Intent(activity, MorpheSettingsActivity.class));
             return true;
         });
         // The container's measured width is already used by ToolbarPhone to size the omnibox.
