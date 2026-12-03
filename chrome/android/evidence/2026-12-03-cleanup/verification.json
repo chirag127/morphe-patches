@@ -1,0 +1,16 @@
+{
+  "source": "e9f6292c422d57193251c2445d8cf8747a6d148a",
+  "build_run": 47066417420,
+  "browser_run": 47066417474,
+  "browser_tests_passed": 14,
+  "bundle_sha256": "b87743b0c2cbbce51d7b58daddd8dafd08a314cd9d504f75dbe7e7c9508e4060",
+  "apk": "chrome-cleanup-final.apk",
+  "apk_sha256": "af11db4d5ed3e4ef6b586a6db63bbaa92ad1abff0b3941f915d5a83e5a7f5183",
+  "apk_bytes": 239027802,
+  "zipalign_16k": "passed",
+  "signature": "passed",
+  "android_16_install": "passed",
+  "ui_capture": "failed after three bounded attempts",
+  "android_feature_acceptance": "blocked",
+  "account_testing": "not_run"
+}

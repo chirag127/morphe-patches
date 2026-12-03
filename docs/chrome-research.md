@@ -28,7 +28,7 @@ establish compatibility with a Poco F7, other builds, or 16 KB pages.
 
 | Requirement | Evidence and remaining boundary |
 | --- | --- |
-| Install beside stock Chrome | Upstream documents a separate package, separate data, and same-key updates. No installation was performed here. |
+| Install beside stock Chrome | Separate stock and patched packages were installed on Android emulators; the cleanup development APK also installed successfully. Rendering acceptance remains blocked by ARM translation crashes. |
 | Google sign-in | Upstream documents the optional MicroG sign-in patch with Morphe MicroG 7.1.1 or newer, account permission and explicit login/consent. |
 | Bookmark sync | Upstream records successful sign-in, encrypted-data verification and existing bookmarks appearing. |
 | Password viewing, saving and filling | Upstream records the protected Android Google Password Manager viewer and regular-tab Android autofill while signed in through MicroG. This is the system provider route, not restoration of Chrome's first-party password backend. |
@@ -106,10 +106,14 @@ origin/private/top-frame guard in JavaScript. There is no page-callable Java
 bridge. Native per-origin controls are under the toolbar toggle's long-press
 menu, and tracked regular tabs refresh after changes.
 
-Static mappings and source integration do not establish successful patch
-application or Android execution. All 14 browser tests pass, including five
-isolated-world adapter tests; Kotlin/Android compilation and device acceptance
-of these new hooks are still pending. The published v1.7.0 bundle predates
+All four patches applied successfully to the exact target, and the rebuilt,
+aligned and signed cleanup APK installed on Android 16. These checks do not
+establish working Android cleanup. All 14 browser tests pass, including five
+isolated-world adapter tests. The [development CI build](https://github.com/chirag127/morphe-patches/actions/runs/47066417420)
+at `e9f6292` compiled the Kotlin/Android integration and passed the bundle/catalog
+checks. The renderer again crashed in ARM translation; see the
+[development acceptance evidence](chrome-android-acceptance.md#native-cleanup-development-verification---december-3-2026).
+Device acceptance of these new hooks is still pending. The published v1.7.0 bundle predates
 native cleanup. Standalone userscript installation still requires a compatible
 host. Do not stack the Chrome 150 MonkeyScript clone patch onto this Chrome 153
 bundle: their composition has not been verified.
@@ -124,9 +128,10 @@ Before claiming this combined bundle works on the user's device:
    Do not combine two independent clone patches.
 3. Validate the new exact-build injection hooks on Android, exercising
    navigation, frames, private tabs, site exclusions and script cleanup.
-4. Build and patch the target. Verify installation alongside stock Chrome and
-   each sync data type on a connected Android device, including cold starts,
-   updates, encrypted-data recovery and Incognito boundaries.
+4. On a working ARM64 Android runtime, compare stock and patched rendering,
+   then verify cold starts, updates, autofill origin/private boundaries and
+   integrated cleanup. Account testing is excluded from the current request;
+   authenticated sync remains unverified.
 
 The exact target APK has now been patched and installed on Android 15 and 16
 emulators. Android 16 exposed the native settings and toolbar, but both original
@@ -141,7 +146,9 @@ exists and open/closed issues and PRs have been checked for duplicates.
 The native-cleanup build attempt on December 3, 2026 also failed at
 `settings.gradle.kts:19`, now resolving `app.morphe.patches:1.3.4`, even with
 GitHub credentials supplied. Failure occurred before Kotlin/Java compilation.
-No new bundle exists for the extended bundle checker or Android acceptance.
+The subsequent CI build succeeded and produced a development bundle, including
+the shared cleanup source verified by the extended bundle checker. The local
+dependency-resolution failure therefore does not block CI compilation.
 The following build/release history concerns the earlier native features.
 
 The existing Gradle build was attempted on December 2, 2026 using the installed

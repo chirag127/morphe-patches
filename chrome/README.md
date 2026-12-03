@@ -21,8 +21,13 @@ changes refresh tracked regular tabs. Incognito is excluded before reading
 site settings or injecting code, and no private-origin state is persisted.
 Reinjection disposes the preceding stylesheet and observer.
 
-These are implemented source paths, not verified Android behavior. The local
-build fails before compilation because Morphe plugin 1.3.4 cannot be resolved.
+These are compiled source paths, not verified Android behavior. The local
+build could not resolve Morphe plugin 1.3.4, but the
+[development CI build](https://github.com/chirag127/morphe-patches/actions/runs/47066417420)
+compiled the integration and passed the bundle/catalog checks at `e9f6292`.
+All four patches then applied to the exact APK. Signature and 16 KB ZIP
+alignment checks passed, and installation on Android 16 succeeded. The
+renderer crashed in ARM translation, so native cleanup remains unverified.
 The existing v1.7.0 release predates this integration. Browser tests validate
 the adapter in desktop Chromium isolated worlds, not the Android JNI hooks.
 See [integration evidence and blockers](../docs/chrome-research.md).
