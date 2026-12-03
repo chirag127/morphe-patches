@@ -1,6 +1,6 @@
 # Agent instructions
 
-Repository knowledge is maintained in [okf/index.md](okf/index.md).
+Repository knowledge is maintained in centralized workspace OKF (`C:/ws/`C:/ws/okf/projects/morphe-patches.md`projects/morphe-patches.md`).
 Read the repository README and relevant sources before changing code. Keep documentation local to this repository. Registration in the workspace does not require building or executing patches.
 
 All Android targets belong to this one repository and workspace submodule. Chrome
