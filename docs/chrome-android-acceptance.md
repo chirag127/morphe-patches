@@ -7,6 +7,12 @@ Google sign-in, password synchronization, or all Chrome features.
 
 ## Artifact identity
 
+Follow-up: the [free hosted ARM64 probe](chrome-hosted-testing.md) also failed
+to provide a bootable Android runtime. Its successful Actions jobs record
+completed measurements, not successful APK tests. Account testing is excluded
+from the current work at the user's request; authenticated sync remains
+unverified.
+
 | Artifact | Identity |
 | --- | --- |
 | Combined bundle | v1.7.0, source/tag commit `62674ea55810a8fe78433d5f4a48b7bc0119e08d` |
