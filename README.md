@@ -133,12 +133,16 @@ Legend for the **Status** column:
 
 | App | Package | Patches available | Notes | Status |
 |---|---|---|---|---|
-| Pixel Recorder | `com.google.android.apps.recorder` | Bypass device check | Transcription server-side — works on Poco once installed | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
+| Pixel Recorder | `com.google.android.apps.recorder` | Exact legacy startup-gate patch | Only 1.1.289058594 (11007013); recording and transcription require runtime acceptance | EXPERIMENTAL — [test report](docs/pixel-apps-acceptance.md) |
+| Google / Pixel Journal | `com.google.android.apps.pixel.aurelius` | Under investigation | An authentic APK and stock baseline are required before authoring a patch | NOT IMPLEMENTED — [test report](docs/pixel-apps-acceptance.md) |
 | Pixel Weather | `com.google.android.apps.weather` | Bypass device check | Uses Google's weather backend | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
 | Pixel Screenshots | `com.google.android.apps.pixel.agent` | Bypass device check | On-device Gemini OCR | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
 | Pixel Studio | `com.google.android.apps.pixel.creativeassistant` | Bypass device check | On-device image gen | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
 
-These four all hit the same root cause: the Android 15 QPR2 build shipped a hardware attestation check that the current bypass shim doesn't defeat. Fingerprints for the new check need re-authoring against the latest Pixel APKs.
+These apps have separate compatibility requirements. Legacy Recorder's observed
+startup rejection is a local Pixel system-feature check. A shared hardware
+attestation cause has not been established. Patching a device check does not
+establish transcription, AI, account backup, or other service availability.
 
 ### Truecaller (flagship)
 
@@ -225,7 +229,9 @@ The Pixel-app crashes are the only currently-tracked hard breakages. Filing thre
 - Pixel Weather crash on launch — [#XX](https://github.com/chirag127/morphe-patches/issues)
 - Pixel Screenshots + Studio crash on launch (shared root cause) — [#XX](https://github.com/chirag127/morphe-patches/issues)
 
-Root cause hypothesis: Android 15 QPR2 hardware attestation. The bypass patch removes the string-level device-model check but the new check reads from `KeyStore` attestation records that need a different bypass strategy. Contributions welcome.
+The historical hardware-attestation explanation is unverified. For Recorder,
+the reproduced stock exception is `Cannot start Recorder on unsupported device`
+in `RecorderApplication.onCreate`; see the version-specific test report above.
 
 ---
 
