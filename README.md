@@ -133,8 +133,8 @@ Legend for the **Status** column:
 
 | App | Package | Patches available | Notes | Status |
 |---|---|---|---|---|
-| Pixel Recorder | `com.google.android.apps.recorder` | Exact legacy startup-gate patch | Only 1.1.289058594 (11007013); recording and transcription require runtime acceptance | EXPERIMENTAL — [test report](docs/pixel-apps-acceptance.md) |
-| Google / Pixel Journal | `com.google.android.apps.pixel.aurelius` | Under investigation | An authentic APK and stock baseline are required before authoring a patch | NOT IMPLEMENTED — [test report](docs/pixel-apps-acceptance.md) |
+| Pixel Recorder | `com.google.android.apps.recorder` | Exact legacy startup-gate patch | Only 1.1.289058594 (11007013); emulator startup, record/save and playback controls tested; speech/transcription and POCO acceptance pending | EXPERIMENTAL - [test report](docs/pixel-apps-acceptance.md) |
+| Google / Pixel Journal | `com.google.android.apps.pixel.aurelius` | Stock baseline tested; no patch needed for observed core flows | Original 2025.11.25.836536576 (30055) supports local create/edit/search on non-Pixel emulator; AI and POCO acceptance pending | NO PATCH IMPLEMENTED - [test report](docs/pixel-apps-acceptance.md) |
 | Pixel Weather | `com.google.android.apps.weather` | Bypass device check | Uses Google's weather backend | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
 | Pixel Screenshots | `com.google.android.apps.pixel.agent` | Bypass device check | On-device Gemini OCR | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
 | Pixel Studio | `com.google.android.apps.pixel.creativeassistant` | Bypass device check | On-device image gen | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
