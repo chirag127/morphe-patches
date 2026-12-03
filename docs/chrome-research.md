@@ -46,11 +46,11 @@ Primary evidence:
 ## New work and reuse boundary
 
 DNS filtering stops selected network requests but does not remove the page's
-reserved layout. The additional code in `chrome/` supplies cosmetic cleanup
-through an existing userscript runtime. It does not duplicate a network blocker,
-change authentication, or provide a native `.mpp` injection hook. It uses
-script-owned state rather than writing ChromeXt's permanent cosmetic-filter
-store, so its controls can restore the page.
+reserved layout. The shared code in `chrome/` supplies cosmetic cleanup through
+either its standalone userscript adapter or the native integration below. It
+does not duplicate a network blocker or change authentication. Script-owned
+stylesheets let either adapter restore the page without writing ChromeXt's
+permanent cosmetic-filter store.
 
 ChromeXt already offers manual element selection through Eruda. Its
 `GM.ChromeXt.filters` API accepts CSS selectors and persists them per origin;
@@ -73,19 +73,45 @@ identity. Preserve the signing key for subsequent updates. Follow upstream's
 linked MicroG and autofill setup instructions; its accepted device is the S26,
 not this user's device.
 
-The four public patches and their dependencies are vendored unchanged from the
-pinned MIT source into `patches/src/main/kotlin/app/matthew/chrome/patches`.
+The four public patches originate from the pinned MIT source in
+`patches/src/main/kotlin/app/matthew/chrome/patches`. Customization now also
+depends on the local internal `DnsCleanupPatch.kt`.
 The runtime is in `extensions/chrome`, producing `extensions/chrome.mpe` inside
 this repository's single bundle. Original package identities and exact-target
 guards are retained. Licenses in `licenses/` are also bundled. The build uses
 Morphe plugin 1.3.4 and patcher 1.14.1 to match the source requirements.
 The release verification checks all four public names, defaults, exact target,
-runtime and licenses in the generated catalog/bundle. Source reuse does not
+runtime, licenses and equality of bundled cleanup with the tested source in
+the generated catalog/bundle. Source reuse does not
 imply upstream approval of this combined bundle.
 
-The cleanup companion still needs a userscript runtime.
-Installing Chrome customization alone does not install that runtime. Do not
-stack the Chrome 150 MonkeyScript clone patch onto the exact-build Chrome 153
+### Native cleanup source and evidence boundary
+
+`DnsCleanupPatch.kt` replaces `CleanupBridge` stubs and hooks observer
+registration, primary document availability, primary-page changes and contents
+destruction. The exact DEX inspection identified these mappings:
+
+| Hook | Static evidence used |
+| --- | --- |
+| `WebContentsImpl.i()` | JNI `OJ` selector 108; incoming primary-main-frame navigation/page callers, distinct from focused-frame accessor `s2()` (105). |
+| `RenderFrameHostImpl.n()` | Committed-URL accessor, JNI `OJ` selector 97, with a native-pointer guard. |
+| `RenderFrameHostImpl.l(String, JavaScriptCallback)` | Seven-instruction body, nine registers, JNI `VIJOO` selector 21 with folded isolated-world ID 4. |
+| `Lydu.c(WebContents)` | Observer registration writes `S`; the proxy's inherited `S` is not populated. Read the real observer after registration to weakly associate its contents with the proxy. |
+| `WebContentsObserverProxy` | Preserve existing dispatch bodies and insert callbacks for document availability, primary-page change and destruction. |
+
+The extension reads settings only for regular HTTP(S) primary frames. Destroyed
+contents and Incognito are excluded; frame execution checks the native pointer.
+Configuration is passed lexically into the isolated world, with a second
+origin/private/top-frame guard in JavaScript. There is no page-callable Java
+bridge. Native per-origin controls are under the toolbar toggle's long-press
+menu, and tracked regular tabs refresh after changes.
+
+Static mappings and source integration do not establish successful patch
+application or Android execution. All 14 browser tests pass, including five
+isolated-world adapter tests; Kotlin/Android compilation and device acceptance
+of these new hooks are still pending. The published v1.7.0 bundle predates
+native cleanup. Standalone userscript installation still requires a compatible
+host. Do not stack the Chrome 150 MonkeyScript clone patch onto this Chrome 153
 bundle: their composition has not been verified.
 
 ## Android acceptance still required
@@ -96,7 +122,7 @@ Before claiming this combined bundle works on the user's device:
    record version, version code, ABI, signing identity and file digest.
 2. Apply the combined bundle to that exact target and inspect patch output.
    Do not combine two independent clone patches.
-3. Add one page-injection hook with version-specific evidence, then exercise
+3. Validate the new exact-build injection hooks on Android, exercising
    navigation, frames, private tabs, site exclusions and script cleanup.
 4. Build and patch the target. Verify installation alongside stock Chrome and
    each sync data type on a connected Android device, including cold starts,
@@ -111,6 +137,12 @@ Submit a focused upstream PR only after an independently tested integration
 exists and open/closed issues and PRs have been checked for duplicates.
 
 ### Local build blocker
+
+The native-cleanup build attempt on December 3, 2026 also failed at
+`settings.gradle.kts:19`, now resolving `app.morphe.patches:1.3.4`, even with
+GitHub credentials supplied. Failure occurred before Kotlin/Java compilation.
+No new bundle exists for the extended bundle checker or Android acceptance.
+The following build/release history concerns the earlier native features.
 
 The existing Gradle build was attempted on December 2, 2026 using the installed
 Android Studio JBR 25. Gradle 9.6.1 downloaded successfully, but configuration

@@ -1,11 +1,33 @@
 # DNS Ad Whitespace Cleanup
 
-An original cosmetic companion for pages where DNS filtering already blocks ad
-requests. Install [dns-ad-cleanup.user.js](dns-ad-cleanup.user.js) in ChromeXt or
-a compatible userscript runtime. This is a userscript, not a Morphe `.mpp` or
-a native Chrome APK patch. Stock Chrome does not run userscripts by itself.
+Cosmetic cleanup for pages where DNS filtering already blocks ad requests.
+The shared [dns-ad-cleanup.user.js](dns-ad-cleanup.user.js) supports both a
+standalone userscript host and the native integration described below.
+Stock Chrome does not run userscripts by itself.
 
-## Install
+## Native integration (source implemented; Android acceptance pending)
+
+Chrome customization now depends on an internal DNS cleanup patch, preserving
+the four public patch choices and the exact **153.0.8010.53 / 801005304 / ARM64**
+target. The bundle embeds the same JavaScript tested here. The patch replaces
+extension bridge stubs with exact-build calls and injects into the primary
+frame's isolated world on document availability and primary-page changes.
+No page-callable Java bridge or userscript manager is installed.
+
+In a successfully built and patched APK, long-press the Morphe toolbar toggle
+and select **DNS cleanup for this site** to disable/enable cleanup, edit custom
+selectors or reset that origin. Native settings use app-private preferences;
+changes refresh tracked regular tabs. Incognito is excluded before reading
+site settings or injecting code, and no private-origin state is persisted.
+Reinjection disposes the preceding stylesheet and observer.
+
+These are implemented source paths, not verified Android behavior. The local
+build fails before compilation because Morphe plugin 1.3.4 cannot be resolved.
+The existing v1.7.0 release predates this integration. Browser tests validate
+the adapter in desktop Chromium isolated worlds, not the Android JNI hooks.
+See [integration evidence and blockers](../docs/chrome-research.md).
+
+## Standalone userscript installation
 
 1. Set up a supported [ChromeXt](https://github.com/JingMatrix/ChromeXt)
    environment using its installation instructions, or a userscript runtime
@@ -57,7 +79,7 @@ script preserves page inline styles rather than overwriting them.
 
 ## Per-site controls
 
-Settings are stored through the userscript runtime, separately for each exact
+In standalone mode, settings are stored through the userscript runtime, separately for each exact
 origin (scheme, hostname and port), and apply immediately in the current tab:
 
 - **Toggle on/off for this site:** removes or restores the script's stylesheet.
@@ -79,7 +101,7 @@ Combinators, selector lists, pseudo-classes, escapes, universal selectors and
 bare tags are rejected. Invalid input leaves the previous settings intact.
 Choose only known ad containers; a broad class can still hide useful content.
 
-Other already-open tabs pick up saved settings on reload. To restore the
+In standalone mode, other already-open tabs pick up saved settings on reload. To restore the
 current page immediately, use the toggle. After uninstalling or disabling
 the entire userscript in its runtime, reload existing pages to remove any
 already-injected stylesheet. ChromeXt's privileged permanent filter store
@@ -87,11 +109,12 @@ is never used.
 
 ## Scope and verification
 
-Only the top-level HTTP/HTTPS document is processed, at document start.
+Only the top-level HTTP/HTTPS document is processed. Standalone mode requests
+document start; native mode uses document-availability and primary-page hooks.
 Browser-internal pages, iframe documents and shadow roots are outside scope.
 Requires modern Chromium CSS support for `:is()` and `:has()` and a runtime
 that permits injected styles. Page CSP or competing CSS can limit results.
-Settings storage and menu availability depend on the userscript host.
+Standalone settings storage and menu availability depend on the userscript host.
 
 Development requires Node.js 20 or newer:
 
@@ -105,13 +128,16 @@ Playwright 1.65.2 is pinned with a lockfile. The Node test runner launches real
 headless Chromium against local, intercepted HTML fixtures; GM storage and
 menu APIs are simulated. No public website or Android device is exercised.
 
-Verified locally: **9 tests passed, 0 failed**, plus the userscript syntax
+Verified locally: **14 tests passed, 0 failed**, plus the userscript syntax
 check. Coverage includes fixed-height collapse and restoration; the inline
 important limitation; preservation of unmarked content and ancestors;
 protected landmarks/forms/editors; dynamic nodes and attributes; SPA
 navigation; per-origin persistence and reset; custom-selector validation;
 stylesheet recovery; 2,000-node mutation churn with no feedback writes; and
-storage failure behavior. These results establish DOM behavior, not runtime
+storage failure behavior. Five native-adapter tests additionally cover isolated
+world separation from page globals, operation without GM APIs, reinjection and
+observer disposal, stale-origin/private/subframe rejection, and malformed saved
+selectors preserving opt-outs. These results establish DOM behavior, not runtime
 installation success on an Android device.
 
 Licensed GPL-3.0-or-later, consistent with the repository.

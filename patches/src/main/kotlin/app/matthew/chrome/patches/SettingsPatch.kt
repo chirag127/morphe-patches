@@ -57,7 +57,7 @@ val settingsPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(chromeCompatibility)
-    dependsOn(testPackagePatch, modeTogglePatch, rememberModePatch, emptyIncognitoPatch, bottomToolbarPatch, tabPickerPatch, settingsResources)
+    dependsOn(testPackagePatch, modeTogglePatch, rememberModePatch, emptyIncognitoPatch, bottomToolbarPatch, tabPickerPatch, dnsCleanupPatch, settingsResources)
     execute {
         requireTarget(packageMetadata)
         val application = mutableClassDefBy("Lorg/chromium/chrome/browser/base/SplitChromeApplication;")

@@ -29,6 +29,9 @@ dependencies {
 
 tasks {
     processResources {
+        from(rootProject.file("chrome/dns-ad-cleanup.user.js")) {
+            into("chrome")
+        }
         from(rootProject.file("licenses")) {
             into("META-INF/licenses")
         }

@@ -44,12 +44,25 @@ jobs:
           ./gradlew :patches:buildAndroid :patches:generatePatchesList --no-daemon
           python3 .github/scripts/verify_chrome_bundle.py
 
+      - name: Preserve development bundle
+        if: github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-development-bundle
+          path: |
+            patches/build/libs/*.mpp
+            patches-list.json
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Install dependencies
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
         run: npm install
 
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
         uses: cycjimmy/semantic-release-action@v6
         id: release
         env:
