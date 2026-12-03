@@ -1,0 +1,2 @@
+HVF error: HV_UNSUPPORTED
+qemu-system-aarch64-headless: failed to initialize HVF: Invalid argument

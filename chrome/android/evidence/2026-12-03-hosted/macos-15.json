@@ -1,0 +1,62 @@
+{
+  "host_os": "Darwin",
+  "host_arch": "arm64",
+  "target": "Chrome 153.0.8010.53 / 801005304 / arm64-v8a",
+  "apk_acceptance": "not_run",
+  "status": "blocked",
+  "checks": {
+    "hypervisor": {
+      "exit_code": 1,
+      "command": [
+        "sysctl",
+        "kern.hv_support"
+      ]
+    },
+    "emulator-version": {
+      "exit_code": 0,
+      "command": [
+        "/Users/runner/Library/Android/sdk/emulator/emulator",
+        "-version"
+      ]
+    },
+    "acceleration": {
+      "exit_code": 0,
+      "command": [
+        "/Users/runner/Library/Android/sdk/emulator/emulator",
+        "-accel-check"
+      ]
+    },
+    "install-image": {
+      "exit_code": 0,
+      "command": [
+        "/Users/runner/Library/Android/sdk/cmdline-tools/latest/bin/sdkmanager",
+        "system-images;android-35;google_apis;arm64-v8a"
+      ]
+    },
+    "create-avd": {
+      "exit_code": 0,
+      "command": [
+        "/Users/runner/Library/Android/sdk/cmdline-tools/latest/bin/avdmanager",
+        "create",
+        "avd",
+        "--force",
+        "--name",
+        "chrome-hosted-arm64",
+        "--package",
+        "system-images;android-35;google_apis;arm64-v8a"
+      ]
+    },
+    "boot-completed": {
+      "exit_code": 1,
+      "command": [
+        "/Users/runner/Library/Android/sdk/platform-tools/adb",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ]
+    }
+  },
+  "reason": "ARM64 Android did not boot within 180 seconds or the emulator exited."
+}

@@ -50,6 +50,10 @@ artifact includes `acceleration.txt`, `install-image.txt`, `create-avd.txt`,
 and `emulator-boot.txt`; Linux includes `cpu.txt`. This document preserves the
 principal findings after artifact expiration.
 
+The [committed evidence](../chrome/android/evidence/2026-12-03-hosted/)
+preserves both structured results and the macOS hypervisor error after the
+Actions artifacts expire. Neither result contains an APK acceptance pass.
+
 ## Official documentation reviewed
 
 - [GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners):
