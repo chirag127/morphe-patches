@@ -15,8 +15,9 @@
 All Android app patches remain in this single repository. It is registered as
 the workspace submodule `repos/own/public/morphe-patches`.
 
-- [Chrome DNS-ad whitespace cleanup](chrome/README.md): an additional cosmetic
-  userscript for a compatible runtime, alongside your existing DNS filtering.
+- [Chrome DNS-ad whitespace cleanup](chrome/README.md): integrated cosmetic
+  cleanup on this development branch, alongside your existing DNS filtering.
+  Android behavior remains unverified; release v1.7.0 has only the standalone companion.
 - [Chrome patch research](docs/chrome-research.md): reviewed upstream projects,
   side-by-side installation, MicroG sign-in, password/autofill evidence, and
   remaining native-integration requirements.
@@ -34,7 +35,8 @@ The native source includes four patches reused from the MIT-licensed
 All four target **Chrome 153.0.8010.53 / 801005304 / ARM64** only.
 Customization includes separate installation as a dependency. Use Morphe MicroG
 7.1.1 or newer for sign-in and follow the linked upstream setup instructions.
-The cosmetic companion still requires a userscript host. The exact APK was
+The development integration embeds cleanup without a separate userscript host;
+the standalone companion still requires one. The exact APK was
 patched, signed and installed alongside stock Chrome on Android emulators.
 Selected native controls passed smoke checks, but both stock and patched Chrome
 encountered emulator native crashes. Full device acceptance and sync parity

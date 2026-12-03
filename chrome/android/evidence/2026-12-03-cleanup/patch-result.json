@@ -1,0 +1,1 @@
+{"packageName":"com.android.chrome","packageVersion":"153.0.8010.53","patchingSteps":[{"step":"PATCHING","success":true},{"step":"REBUILDING","success":true},{"step":"SIGNING","success":true}],"appliedPatches":[{"name":"Android autofill"},{"name":"Chrome customization"},{"name":"MicroG sign-in"},{"name":"Separate Chrome Morphe installation"}],"failedPatches":[]}

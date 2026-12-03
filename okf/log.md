@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-03
+
+* Recorded native cleanup development compilation, 14 desktop browser tests, exact-target patch application, signature/alignment verification and Android installation. ARM-translation renderer crashes still block feature acceptance. Account tests were excluded; the Chrome reference remains draft without human verification.
+
 ## 2026-12-02
 
 * Recorded exact-target APK patching, side-by-side emulator installation and selected native settings checks. Both original and patched Chrome exhibited native crashes; full Android acceptance remains blocked. No human verification is recorded.

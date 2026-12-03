@@ -5,7 +5,42 @@ applied the published combined bundle to the real, exact-target Chrome APK and
 installed it on Android emulators. They do not certify everyday browsing,
 Google sign-in, password synchronization, or all Chrome features.
 
-## Artifact identity
+## Native cleanup development verification - December 3, 2026
+
+Source: `e9f6292c422d57193251c2445d8cf8747a6d148a` on
+`chrome-native-cleanup`. This development bundle is not the published v1.7.0
+bundle, despite sharing its version filename.
+
+| Check | Observed result |
+| --- | --- |
+| Kotlin/Java build and bundle/catalog checks | Passed in [run 47066417420](https://github.com/chirag127/morphe-patches/actions/runs/47066417420) |
+| Browser behavior tests | 14 passed locally and in [run 47066417474](https://github.com/chirag127/morphe-patches/actions/runs/47066417474); desktop isolated worlds, not Android hooks |
+| Exact-target patch application | Four applied; zero failed; patching, rebuilding and signing completed |
+| Final APK signature | Verified, v3 signature, same Morphe signer as the earlier installed patch |
+| Final APK ZIP alignment | `zipalign -c -P 16 4` passed; this is not a 16 KB device-compatibility test |
+| Android 16 installation | Succeeded alongside the stock package |
+| Launch/UI evidence | UI capture failed after three bounded attempts; sandboxed renderer crashed with `SIGSEGV / SEGV_ACCERR` in `libndk_translation.so`, `berberis_HandleNoExec+229` |
+| Native cleanup, navigation, private boundaries, autofill | Not verified; rendering remains blocked |
+
+Development bundle SHA-256:
+`b87743b0c2cbbce51d7b58daddd8dafd08a314cd9d504f75dbe7e7c9508e4060`.
+Final APK (`chrome-cleanup-final.apk`, 239027802 bytes) SHA-256:
+`af11db4d5ed3e4ef6b586a6db63bbaa92ad1abff0b3941f915d5a83e5a7f5183`.
+Signer SHA-256:
+`e7a68f3f2f8bda29b1c2766ea0632e6163bd30d0ca5eb57a5d77b248eae3fab8`.
+The input is the same exact Chrome APKM identified below.
+
+The patcher's first signed output did not pass 16 KB ZIP alignment. The final
+APK was realigned and re-signed with alignment preservation before verification
+and installation. Intermediate APKs are not acceptance artifacts.
+
+The earlier stock-browser control also failed in ARM translation. This prevents
+attributing the observed renderer failure to cleanup and does not establish that
+the new hooks are correct at runtime. No Google account testing was performed.
+The integration remains on its development branch, without a new release.
+See the [retained patch and artifact evidence](../chrome/android/evidence/2026-12-03-cleanup/).
+
+## Published v1.7.0 artifact identity
 
 Follow-up: the [free hosted ARM64 probe](chrome-hosted-testing.md) also failed
 to provide a bootable Android runtime. Its successful Actions jobs record
@@ -114,11 +149,8 @@ The next acceptance run needs a connected native ARM64 Android device (or
 ARM64-hosted Android emulator), this exact APK and the same bundle. First prove
 unmodified Chrome renders a controlled page. Then test the patched browser,
 native controls, private storage teardown, update persistence, autofill
-origin/private boundaries and actual userscript-host navigation/cleanup.
-Authentication requires the user to sign in interactively with a test account.
-Use independent markers for bookmarks, passwords, history and open tabs, plus
-encrypted-data recovery; a sign-in screen or one synchronized bookmark is not
-proof of full sync.
+origin/private boundaries and integrated cleanup navigation. Account testing
+is excluded from the current request, so authenticated sync remains unverified.
 
 See [source research](chrome-research.md) for upstream compatibility and
 account-integration limitations.

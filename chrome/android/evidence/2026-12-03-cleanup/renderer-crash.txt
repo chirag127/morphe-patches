@@ -1,0 +1,10 @@
+Selected lines from the December 3 Android 16 launch crash output.
+Guest: google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+ABI: x86_64 (ARM64 APK through translation)
+12-03 14:04:47.329 Cmdline: app.matthew.chrome.test:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:13
+12-03 14:04:47.337 signal 11 (SIGSEGV), code 2 (SEGV_ACCERR)
+12-03 14:04:47.340 #01 pc 00000000003556d5 /system/lib64/libndk_translation.so (berberis_HandleNoExec+229)
+12-03 14:04:47.340 #02 pc 000000000035534c /system/lib64/libndk_translation.so (berberis::ExecuteGuest(berberis::ThreadState*)+236)
+
+UI capture failed after three bounded attempts. This excerpt establishes a
+renderer failure, not its root cause or correctness of the cleanup hooks.
