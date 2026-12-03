@@ -1,0 +1,35 @@
+name: Chrome hosted ARM64 capability probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chrome-hosted-arm64-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Probe native ARM64 Android execution
+        run: python3 chrome/android/hosted_probe.py --out hosted-evidence
+      - name: Preserve capability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-hosted-${{ matrix.runner }}
+          path: hosted-evidence/
+          retention-days: 14
+          if-no-files-found: error
