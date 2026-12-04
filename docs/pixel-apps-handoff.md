@@ -33,9 +33,12 @@ successful patch application. Do not promise a percentage of total coverage.
   UI, handles microphone denial, records/saves a 50-second item, retains it
   after restart, advances playback and opens an audio share sheet. Known speech
    and audible output have not been verified.
-- Reapplying the patch to the patched Recorder APK correctly failed with
-  `Recorder startup references changed`, zero applied patches and no output APK.
-  Result: `recorder-negative-repatch-result.json`. Other negative fixtures remain pending.
+- Six compiled-bundle regression cases passed: baseline, already-patched,
+  changed version name/code, changed opcode, and changed reference. All five
+  negative cases exited 1 with zero applied patches and no output APK. Results:
+  `regression-guards-02/summary.json` and per-case CLI JSON/logs. See
+  [regression reproduction](pixel-apps-acceptance.md#reproduce-recorder-guard-regression)
+  for prerequisites, hashes and command. Fixtures are unsigned; never install them.
 - Original Journal base + ARM64 split, version `2025.11.25.836536576` / `30055`,
   pass signature checks and run accountlessly without spoofing. Local create,
   restart persistence, search and title edit were observed. There is no Journal
@@ -70,8 +73,8 @@ successful patch application. Do not promise a percentage of total coverage.
    Preserve lifecycle and unrelated capability checks; use exact package,
    version and bytecode guards and fail closed on changed shapes. Do not add
    a broad Build spoof or successful-looking AI stub as proof of functionality.
-   Add negative tests for unsupported versions and additional changed Recorder
-   gate shapes; the already-patched literal rejection is verified.
+   Extend the six-case Recorder regression harness for any changed guard or
+   newly supported version, then rerun it against the rebuilt runtime bundle.
 7. Build the combined bundle in CI, inspect the generated catalog, and require
    a nonzero intended patch set with no failed patches. Re-signing is not Google
    signing. Record both stock and patched results on the same runtime.

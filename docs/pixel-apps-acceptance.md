@@ -55,17 +55,63 @@ GitHub Actions development build is used for compilation and catalog checks.
 - Share → Audio file reached Android's share sheet with
   `MorpheRecorderAcceptance.m4a`. A receiving app/file-content round trip was
   not performed; this is partial export acceptance.
-- Negative test: applying the same patch to the patched APK exited with code 1
-  and `Recorder startup references changed`. The result recorded zero applied
-  patches, one failed patch, and no output APK. This verifies rejection of this
-  altered gate; unsupported-version and other changed-shape fixtures remain pending.
+- Six APK-derived regression cases passed against the compiled development
+  bundle: baseline, already-patched, changed version name, changed version code,
+  changed opcode, and changed reference. Every negative case exited 1, applied
+  zero patches, reported the expected guard failure, and produced no output APK.
+
+### Reproduce Recorder guard regression
+
+Run `tools/pixel/recorder_regression.py` from the repository root with Python
+3.11+, Java and `javac` (the tested Android Studio JBR provides both), Morphe CLI
+1.17.0, the runtime bundle above, and the exact original APK. The harness uses
+Python's standard library and dexlib2 from the CLI; no Python packages are needed.
+Choose a **new output directory** for each run. Fixtures and baseline outputs
+are unsigned regression artifacts and must not be installed.
+
+```powershell
+$artifacts = "$env:LOCALAPPDATA/Temp/opencode"
+$jbr = "C:/Program Files/Android/Android Studio/jbr/bin"
+python tools/pixel/recorder_regression.py `
+  --java "$jbr/java.exe" --javac "$jbr/javac.exe" `
+  --cli "$artifacts/chrome-android-acceptance/morphe-desktop.jar" `
+  --bundle "$artifacts/pixel-apps/build-63ff9e2/patches/build/libs/patches-1.7.0.mpp" `
+  --original "$artifacts/pixel-apps/recorder-11007013.apk" `
+  --out "$artifacts/pixel-apps/regression-guards-03"
+```
+
+Verified run: `pixel-apps/regression-guards-02/summary.json`, `success: true`.
+Each case retains its CLI JSON result and process log in that directory.
+
+| Case | Exit / output APK | Expected result |
+| --- | --- | --- |
+| Original baseline | 0 / created | Only `Pixel Recorder unlock (Poco F7)` applied; patching/rebuilding succeed |
+| Already patched | 1 / absent | `Recorder startup references changed` |
+| Changed version name | 1 / absent | `Recorder requires` |
+| Changed version code | 1 / absent | `Recorder requires` |
+| Changed opcode | 1 / absent | `Recorder startup gate changed` |
+| Changed reference | 1 / absent | `Recorder startup references changed` |
+
+Both version fixtures use CLI `--force` to exercise the patch's own guards.
+The already-patched fixture uses the unsigned baseline output, whose SHA-256
+is distinct from the signed APK installed for runtime testing.
+
+| Regression artifact | SHA-256 |
+| --- | --- |
+| Runtime bundle | `2ad5f609b0bd0adc921e6d56599ca1326c5442d8a40eabc1e413b0d26792d0b5` |
+| CLI | `8cf6a9eab4ee9dab146bddc24681897851564f53116baec11f36ba2fa2f589be` |
+| Unsigned baseline output | `29d5cedbfc1577fb2744f79cc9d9fc2767566d2d12750ef9d92736c4c2e75f65` |
+
+The original APK hash is pinned above; fixture hashes and result filenames are
+recorded in `summary.json`. These six cases establish the tested guard behavior,
+not exhaustive rejection of every possible APK mutation.
 
 ## Feature acceptance ledger
 
 | App / behavior | Observed result | Remaining acceptance |
 | --- | --- | --- |
 | Recorder stock/patched startup | Stock fails Pixel gate; patched reaches recording UI | Repeat on POCO |
-| Recorder patch build/application | CI passed; one patch applied; signature, DEX and manifest checked; altered-literal re-patch rejected without output | Unsupported-target and other altered-gate negative fixtures |
+| Recorder patch build/application | CI passed; signature, DEX and manifest checked; all six APK-derived regression cases passed | Extend fixtures when changing supported targets or guard logic |
 | Recorder record/pause/save/playback | 50-second item saved, survives restart; playback timer advances; permission denial handled | Known audible input/output, resume, permission revoke |
 | Recorder transcription/search | No known speech supplied; unverified | Known speech, transcript correctness, matching/no-match queries, offline repeat |
 | Recorder export | Audio share sheet contains named .m4a | Receive file, inspect duration/codec and audible contents |
@@ -120,7 +166,8 @@ Relevant evidence includes `recorder-patch-result.json`, `recorder-live.xml`,
 `recorder-permission-denied.xml`, `recorder-recording.xml`, `recorder-save.xml`,
 `recorder-saved.xml`, `recorder-restart-play.xml`, `pixel-current.png`
 (playback at 00:40), `final-export.xml`, `journal-list.xml`, `journal-query.xml`,
-`journal-edited.xml`, `journal-ai.xml`, and `journal-backup.xml`.
+`journal-edited.xml`, `journal-ai.xml`, `journal-backup.xml`, and
+`regression-guards-02/summary.json` with its per-case results/logs.
 These are local captures, not bundled APKs or a claim of complete coverage.
 
 See [the continuation brief](pixel-apps-handoff.md) for reproducible artifact
