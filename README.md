@@ -672,20 +672,26 @@ Issues, feature requests, or a request for access to the private releases repo: 
 
 No email / no Telegram / no Discord — issues on this repo are the only support surface.
 
-<footer class="hire-me">
-  <h3>Hire me</h3>
-  <p>Chirag Singhal — building free, open APIs and tools.</p>
-  <p class="hire-me__links">
-    <a href="mailto:chirag@oriz.in" class="hire-me__primary">chirag@oriz.in</a> ·
-    <a href="https://github.com/chirag127">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/chirag127/">LinkedIn</a> ·
-    <a href="https://x.com/singhal127">X</a> ·
-    <a href="https://www.youtube.com/@ChiragSinghal127">YouTube</a> ·
-    <a href="https://www.instagram.com/chiragsinghal127/">Instagram</a> ·
-    <a href="https://www.reddit.com/user/Far_Macaron_9910/">Reddit</a> ·
-    <a href="https://buymeacoffee.com/chirag127">Buy me a coffee</a>
-  </p>
-</footer>
+## Hire me
+
+I am Chirag Singhal, a software engineer at TCS in India. I build free, open APIs, MCP servers and browser extensions at [oriz.in](https://oriz.in). I am available for hire.
+
+- Email: <chirag@oriz.in>
+- Resume: [me.oriz.in/resume](https://me.oriz.in/resume)
+- Portfolio: [me.oriz.in](https://me.oriz.in)
+- LinkedIn: [linkedin.com/in/chirag127](https://www.linkedin.com/in/chirag127/)
+- GitHub: [github.com/chirag127](https://github.com/chirag127)
+
+<details>
+<summary>More links</summary>
+
+- Open source work: [me.oriz.in/work/open-source](https://me.oriz.in/work/open-source)
+- npm packages: [npmjs.com/~chirag127](https://www.npmjs.com/~chirag127)
+- X: [x.com/singhal127](https://x.com/singhal127)
+- YouTube: [youtube.com/@ChiragSinghal127](https://www.youtube.com/@ChiragSinghal127)
+- Sponsor my work: [GitHub Sponsors](https://github.com/sponsors/chirag127) or [Buy me a coffee](https://buymeacoffee.com/chirag127)
+
+</details>
 
 ## Project knowledge
 
