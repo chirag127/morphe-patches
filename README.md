@@ -56,15 +56,15 @@ Nothing here is affiliated with ReVanced, Morphe, or any of the upstream authors
 
 ```mermaid
 flowchart TD
-    subgraph Upstream["upstream/ (10 subtreed bundles, daily cron sync)"]
+    subgraph Upstream["upstream/ (10 subtreed bundles, manual sync)"]
         U1[Rushi · 89 apps]
         U2[Hoodle · 52 apps]
         U3[Piko · Twitter/X]
         U4[MorpheApp base framework]
         U5[…6 more]
     end
-    subgraph OnTop["on-top/ (our patches)"]
-        P1[Truecaller · 21 atomic patches]
+    subgraph OnTop["app/chirag127/ (our patches: on-top/ + targets/)"]
+        P1[Truecaller · 20 patch files incl. all-in-one]
         P2[Pixel-app device-check bypass]
         P3[YouTube / GitHub / News layers]
     end
@@ -135,9 +135,9 @@ Legend for the **Status** column:
 |---|---|---|---|---|
 | Pixel Recorder | `com.google.android.apps.recorder` | Exact legacy startup-gate patch | Only 1.1.289058594 (11007013); emulator startup, record/save and playback controls tested; speech/transcription and POCO acceptance pending | EXPERIMENTAL - [test report](docs/pixel-apps-acceptance.md) |
 | Google / Pixel Journal | `com.google.android.apps.pixel.aurelius` | Stock baseline tested; no patch needed for observed core flows | Original 2025.11.25.836536576 (30055) supports local create/edit/search on non-Pixel emulator; AI and POCO acceptance pending | NO PATCH IMPLEMENTED - [test report](docs/pixel-apps-acceptance.md) |
-| Pixel Weather | `com.google.android.apps.weather` | Bypass device check | Uses Google's weather backend | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
-| Pixel Screenshots | `com.google.android.apps.pixel.agent` | Bypass device check | On-device Gemini OCR | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
-| Pixel Studio | `com.google.android.apps.pixel.creativeassistant` | Bypass device check | On-device image gen | BROKEN — crash on launch, see [#XX](https://github.com/chirag127/morphe-patches/issues) |
+| Pixel Weather | `com.google.android.apps.weather` | Bypass device check | Uses Google's weather backend | BROKEN — crash on launch (no issue filed yet) |
+| Pixel Screenshots | `com.google.android.apps.pixel.agent` | Bypass device check | On-device Gemini OCR | BROKEN — crash on launch (no issue filed yet) |
+| Pixel Studio | `com.google.android.apps.pixel.creativeassistant` | Bypass device check | On-device image gen | BROKEN — crash on launch (no issue filed yet) |
 
 These apps have separate compatibility requirements. Legacy Recorder's observed
 startup rejection is a local Pixel system-feature check. A shared hardware
@@ -148,7 +148,7 @@ establish transcription, AI, account backup, or other service availability.
 
 | App | Package | Patches available | Notes | Status |
 |---|---|---|---|---|
-| Truecaller | `com.truecaller` | 21 atomic patches | Device-detection removal, ad removal, analytics kill, premium unlock, gold unlock, family-plan unlock, spam-badge always-on, caller-ID override, dialer skin unlock, backup unlock, WhoSearchedForMe unlock, contact-request unlock, ghost-call unlock, incognito unlock | WORKING — primary flagship patch |
+| Truecaller | `com.truecaller` | 20 patch files (19 atomic + `TruecallerAllPatch`) [GUESS] | Device-detection removal, ad removal, analytics kill, premium unlock, gold unlock, family-plan unlock, spam-badge always-on, caller-ID override, dialer skin unlock, backup unlock, WhoSearchedForMe unlock, contact-request unlock, ghost-call unlock, incognito unlock | WORKING — primary flagship patch |
 
 The Truecaller stack is the most-tested surface in this bundle. All 21 patches are atomic — enable individually or all-at-once. Recommended set for daily use: `remove-device-check` + `remove-ads` + `unlock-premium` + `spam-badge-always-on`. The `unlock-gold` and `unlock-family` patches are on-by-default in the release build.
 
@@ -223,23 +223,22 @@ That closure does not establish that the author was blocked.
 
 ## Known broken
 
-The Pixel-app crashes are the only currently-tracked hard breakages. Filing three GitHub issues to track (issue numbers to be added once filed):
+The Pixel-app crashes are the only currently-tracked hard breakages. No GitHub issues are filed for them yet:
 
-- Pixel Recorder crash on launch — [#XX](https://github.com/chirag127/morphe-patches/issues)
-- Pixel Weather crash on launch — [#XX](https://github.com/chirag127/morphe-patches/issues)
-- Pixel Screenshots + Studio crash on launch (shared root cause) — [#XX](https://github.com/chirag127/morphe-patches/issues)
+- Pixel Weather crash on launch (no issue filed yet)
+- Pixel Screenshots + Studio crash on launch (shared root cause [GUESS]; no issue filed yet)
 
-The historical hardware-attestation explanation is unverified. For Recorder,
-the reproduced stock exception is `Cannot start Recorder on unsupported device`
+The historical hardware-attestation explanation is unverified. Pixel Recorder is no longer listed here: version 1.1.289058594 is EXPERIMENTAL
+(see the table above). For Recorder, the reproduced stock exception is `Cannot start Recorder on unsupported device`
 in `RecorderApplication.onCreate`; see the version-specific test report above.
 
 ---
 
 ## Fork strategy
 
-This bundle subtrees 10 active upstream bundles under `upstream/` and layers our own patches on top under `on-top/`. A daily cron auto-pulls each `upstream/<name>` subtree from its source repository's `main` branch.
+This bundle subtrees 10 active upstream bundles under `upstream/` and layers our own patches under `patches/src/main/kotlin/app/chirag127/morphe/patches/` (`on-top/<upstream>/` for layers over an upstream bundle, `targets/<app>/` for standalone app patches). Subtrees are synced manually; no workflow pulls them (the only cron, in `build-and-release.yml`, builds and releases).
 
-**Conflict resolution.** When two upstream bundles patch the same fingerprint (e.g. Rushi's YouTube ad-strip vs Hoodle's YouTube ad-strip, both live), an explicit precedence table in `patches/src/main/kotlin/app/chirag127/morphe/patches/PatchPrecedence.kt` picks the winner per package. On-top patches ALWAYS win over upstream when the same fingerprint is patched twice.
+**Conflict resolution.** When two upstream bundles patch the same fingerprint (e.g. Rushi's YouTube ad-strip vs Hoodle's YouTube ad-strip, both live), an explicit precedence table in `patches/src/main/kotlin/app/chirag127/morphe/patches/shared/PatchPrecedence.kt` picks the winner per package. On-top patches ALWAYS win over upstream when the same fingerprint is patched twice.
 
 **Subtreed bundles** (activity-ranked by patch count as of last audit):
 
@@ -568,16 +567,16 @@ Generated from the compiled bundle during release; inclusion is not device accep
 **Prerequisites**
 
 - **JDK 21** — the Morphe Gradle plugin requires exactly 21 (not 17, not 22). On Windows, [Temurin 21](https://adoptium.net/temurin/releases/?version=21) works. Verify with `java -version` → should read `openjdk version "21.x.x"`.
-- **Gradle 8+** — the wrapper (`./gradlew`) ships with the correct version; you don't need a system Gradle.
+- **Gradle 9.6.1** (pinned by the wrapper) — the wrapper (`./gradlew`) ships with the correct version; you don't need a system Gradle.
 - **GITHUB_TOKEN env var** with `read:packages` scope — the Morphe Gradle plugin lives on GitHub Packages and requires auth even for public reads. Create at [github.com/settings/tokens](https://github.com/settings/tokens) → generate classic token → check `read:packages` → set `GITHUB_TOKEN=ghp_...` in your shell environment.
-- **pnpm** — used for the release-tooling scripts (not the Gradle build itself). Install with `npm i -g pnpm`.
+- **npm** (Node.js) — used for the release-tooling scripts (not the Gradle build itself); the repo ships `package-lock.json`.
 
 **Build steps**
 
 ```sh
 git clone https://github.com/chirag127/morphe-patches.git
 cd morphe-patches
-pnpm install
+npm install
 ./gradlew :patches:buildAndroid
 ```
 
@@ -585,13 +584,13 @@ Output lands at `patches/build/libs/patches-<version>.mpp`. Copy this to your de
 
 **Rebuilding after changing a patch.** `./gradlew :patches:buildAndroid` again — Gradle handles incremental compilation. First build takes ~2 minutes on cold cache; subsequent builds are ~15 seconds.
 
-**Running tests** — `./gradlew test`. Test coverage is spotty; the patch itself is tested in production by applying against real APKs.
+**Running tests** — there are no Gradle unit tests (`patches/` and `extensions/` have no `src/test`), so `./gradlew test` runs nothing useful; the patch itself is tested in production by applying against real APKs.
 
 ---
 
 ## Contributing
 
-**New patch shape.** Write an app-specific fingerprint + patch in `patches/src/main/kotlin/app/chirag127/morphe/patches/targets/<app>/<Patch>.kt`.
+**New patch shape.** Write an app-specific fingerprint + patch in `patches/src/main/kotlin/app/chirag127/morphe/patches/targets/<app>/<Patch>.kt`, or, when it layers on an upstream bundle, in `.../patches/on-top/<upstream>/<Patch>.kt`.
 
 Template:
 
@@ -619,7 +618,7 @@ val myFeaturePatch = bytecodePatch(
 }
 ```
 
-**Fail-soft rule.** Every patch wraps its bytecode-mutation section in `try/catch(PatchException)` so a fingerprint drift on one app doesn't hard-fail the entire `.mpp` build. This is the pattern the Truecaller patches use — see `patches/src/main/kotlin/app/chirag127/morphe/patches/targets/truecaller/` for the reference shape.
+**Fail-soft rule.** New patches should wrap its bytecode-mutation section in `try/catch(PatchException)` so a fingerprint drift on one app doesn't hard-fail the entire `.mpp` build. Not all existing patches follow it yet (for example `on-top/adobo/AdoboColorizeCommentIndentLinesPatch.kt`, `on-top/bufferk/DuolingoSuperMaxUnlockPatch.kt`, `on-top/piko/PikoQuoteTweetWithoutRetweetPatch.kt`, `targets/amazonshopping/AmazonShoppingRemoveSponsoredProductsPatch.kt`). This is the pattern the Truecaller patches use — see `patches/src/main/kotlin/app/chirag127/morphe/patches/targets/truecaller/` for the reference shape.
 
 **Fingerprints.** Prefer opcode-list fingerprints over string-literal fingerprints when possible — string literals get obfuscated across versions and break your patch on every app update; opcode lists are more stable.
 
