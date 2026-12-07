@@ -7,7 +7,7 @@ generated: {by: claude-code, at: 2026-12-07}
 
 # Architecture
 
-- `patches/`: Gradle module with Kotlin patches. Own code is under `patches/src/main/kotlin/app/chirag127/` and `app/matthew/` (reused MIT Chrome patches). Under `app/chirag127/morphe/patches/`: `targets/<app>/` (standalone app patches), `on-top/<upstream>/` (layers over adobo, bufferk, brosssh, piko, morphe-youtube, icysymmetra; icysymmetra has no `upstream/` subtree) and `shared/` (`PatchPrecedence.kt`). `settings.gradle.kts` still names the root project `morphe-patches-template` (template leftover). `util/PatchListGenerator.kt` generates the patch list.
+- `patches/`: Gradle module with Kotlin patches. Own code is under `patches/src/main/kotlin/app/chirag127/` and `app/matthew/` (reused MIT Chrome patches). Under `app/chirag127/morphe/patches/`: `targets/<app>/` (standalone app patches), `on-top/<upstream>/` (layers over adobo, bufferk, brosssh, piko, morphe-youtube, icysymmetra; icysymmetra has no `upstream/` subtree) , `universal/` (build-fingerprint spoof, hasSystemFeature bypass, root-detection strip) and `shared/` (`PatchPrecedence.kt`). `settings.gradle.kts` still names the root project `morphe-patches-template` (template leftover). `util/PatchListGenerator.kt` generates the patch list.
 - `extensions/chrome/`, `extensions/extension/`: Gradle extension modules bundled with patches.
 - `upstream/`: subtreed third-party bundles (rushi, hoodle, piko, morphe-upstream, and others).
 - `chrome/`: Node DNS-ad whitespace cleanup userscript and its Playwright tests; `chrome/android/` holds device probes (`device.py`, `hosted_probe.py`) and `evidence/`.
