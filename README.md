@@ -682,3 +682,7 @@ No email / no Telegram / no Discord — issues on this repo are the only support
     <a href="https://buymeacoffee.com/chirag127">Buy me a coffee</a>
   </p>
 </footer>
+
+## Project knowledge
+
+Agent and maintainer notes live in [okf/index.md](okf/index.md). Chrome cleanup checks: `cd chrome && npm run check` and `npm test`.
