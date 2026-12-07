@@ -1,3 +1,9 @@
+## [1.7.1](https://github.com/chirag127/morphe-patches/compare/v1.7.0...v1.7.1) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* **recorder:** target verified legacy Pixel startup gate ([63ff9e2](https://github.com/chirag127/morphe-patches/commit/63ff9e2f320d16232e66377659909773f5211724))
+
 ## [1.7.0](https://github.com/chirag127/morphe-patches/compare/v1.6.0...v1.7.0) (2026-12-02)
 
 ### 🐛 Bug Fixes

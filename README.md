@@ -264,7 +264,7 @@ This bundle subtrees 10 active upstream bundles under `upstream/` and layers our
 Generated from the compiled bundle during release; inclusion is not device acceptance.
 
 <!-- PATCHES_START -->
-> **[v1.7.0](https://github.com/chirag127/morphe-patches/releases/tag/v1.7.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;65 patches total
+> **[v1.7.1](https://github.com/chirag127/morphe-patches/releases/tag/v1.7.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;65 patches total
 <details>
 <summary>📦 com.reddit.frontpage&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
@@ -407,9 +407,14 @@ Generated from the compiled bundle during release; inclusion is not device accep
 <summary>📦 com.google.android.apps.recorder&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
 <br>
 
+**🎯 Supported versions:**
+
+| 1.1.289058594 |
+| :---: |
+
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Pixel Recorder unlock (Poco F7)](#pixel-recorder-unlock-poco-f7) | Bypass in-APK Pixel-only gates on Pixel Recorder for non-Pixel devices. Server-side Gemini transcription NOT covered. |  |
+| [Pixel Recorder unlock (Poco F7)](#pixel-recorder-unlock-poco-f7) | Legacy Recorder 1.1.289058594 only: replace its Pixel startup requirement with a microphone check. Device feature acceptance is experimental. |  |
 
 </details>
 
