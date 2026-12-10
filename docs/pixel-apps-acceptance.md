@@ -160,7 +160,7 @@ only against a demonstrated failure and an exact inspected version.
 ## Evidence and continuation
 
 Local test artifacts are under
-`C:/Users/C5420321/AppData/Local/Temp/opencode/pixel-apps/`.
+`%TEMP%/opencode/pixel-apps/`.
 Relevant evidence includes `recorder-patch-result.json`, `recorder-live.xml`,
 `recorder-negative-repatch-result.json`,
 `recorder-permission-denied.xml`, `recorder-recording.xml`, `recorder-save.xml`,

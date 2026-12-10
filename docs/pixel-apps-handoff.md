@@ -21,9 +21,9 @@ successful patch application. Do not promise a percentage of total coverage.
   `patches/build/libs/patches-1.7.0.mpp`, excluding sources/javadoc files. This
   development artifact differs from the published v1.7.0 bundle.
 - Local originals, patched APK, bundle and runtime captures:
-  `C:/Users/C5420321/AppData/Local/Temp/opencode/pixel-apps/`.
+  `%TEMP%/opencode/pixel-apps/`.
 - CLI and dexlib2 inspection helper:
-  `C:/Users/C5420321/AppData/Local/Temp/opencode/chrome-android-acceptance/`.
+  `%TEMP%/opencode/chrome-android-acceptance/`.
   Java is `C:/Program Files/Android/Android Studio/jbr/bin/java.exe`.
 - Local Gradle cannot resolve Morphe plugin 1.3.4 even with the current GitHub
   credentials. Use the working CI path; do not repeat unchanged failed builds.
