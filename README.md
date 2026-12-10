@@ -16,7 +16,7 @@ All Android app patches remain in this single repository. It is registered as
 the workspace submodule `repos/own/public/morphe-patches`.
 
 - [Chrome DNS-ad whitespace cleanup](chrome/README.md): integrated cosmetic
-  cleanup on this development branch, alongside your existing DNS filtering.
+  cleanup on `main`, alongside your existing DNS filtering.
   Android behavior remains unverified; release v1.7.0 has only the standalone companion.
 - [Chrome patch research](docs/chrome-research.md): reviewed upstream projects,
   side-by-side installation, MicroG sign-in, password/autofill evidence, and

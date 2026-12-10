@@ -16,7 +16,7 @@ name: Verify patched APK boots cleanly
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
     paths:
       - 'patches/**'
       - '.github/workflows/verify.yml'
@@ -66,7 +66,7 @@ jobs:
           - { name: miuimusic,         pkg: com.miui.player }
           - { name: miuiweather,       pkg: com.miui.weather2 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Java + Android
         uses: actions/setup-java@v5
@@ -84,7 +84,7 @@ jobs:
           restore-keys: gradle-${{ runner.os }}-
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
           cache: 'npm'
@@ -107,12 +107,12 @@ jobs:
         run: |
           set -e
           mkdir -p ~/bin
-          # Real asset name is versioned (e.g. morphe-cli-1.9.1-all.jar), NOT morphe-cli.jar
-          # Use `gh release download` with a wildcard pattern to grab the latest all-jar
-          # regardless of version bump.
-          gh release download --repo MorpheApp/morphe-cli \
-            --pattern 'morphe-cli-*-all.jar' \
-            --output ~/bin/morphe-cli.jar
+          # Pinned to the last CLI release, as in build-and-release.yml. Upstream
+          # MorpheApp/morphe-cli was renamed to MorpheApp/morphe-desktop at v1.11.0
+          # (GUI-only); its latest release has no morphe-cli-*-all.jar asset, so a
+          # "latest" download fails. The old repo path redirects and keeps v1.10.0.
+          curl -fsSL -o ~/bin/morphe-cli.jar \
+            https://github.com/MorpheApp/morphe-cli/releases/download/v1.10.0/morphe-cli-1.10.0-all.jar
           # Sanity check — reject if <1MB (must be a real JAR, not a redirect page)
           SIZE=$(stat -c%s ~/bin/morphe-cli.jar)
           if [ "$SIZE" -lt 1000000 ]; then

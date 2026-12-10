@@ -26,7 +26,7 @@ jobs:
           java-version: '21'
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
           cache: 'npm'
@@ -45,7 +45,7 @@ jobs:
           python3 .github/scripts/verify_chrome_bundle.py
 
       - name: Preserve development bundle
-        if: github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev'
+        if: github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: chrome-development-bundle
@@ -56,14 +56,14 @@ jobs:
           if-no-files-found: error
 
       - name: Install dependencies
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+        if: github.ref == 'refs/heads/main'
         run: npm install
 
       # Semantic release runs its own Gradle build command.
-      # Only dev and main branch will generate a release as specified by .releaserc
+      # Only the main branch generates a release, as specified by .releaserc
       - name: Release
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
-        uses: cycjimmy/semantic-release-action@v6
+        if: github.ref == 'refs/heads/main'
+        uses: cycjimmy/semantic-release-action@v8
         id: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
