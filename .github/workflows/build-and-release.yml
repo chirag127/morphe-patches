@@ -23,7 +23,7 @@ jobs:
     outputs:
       bundle-name: ${{ steps.bundle.outputs.name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -102,7 +102,7 @@ jobs:
           - { name: miuimusic,       pkg: com.miui.player }
           - { name: miuiweather,     pkg: com.miui.weather2 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
