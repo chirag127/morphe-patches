@@ -1,5 +1,7 @@
 # Agent instructions
 
+Read [repository knowledge](./okf/index.md) and [workspace rules](C:/ws/AGENTS.md).
+
 Read the repository README and relevant sources before changing code. Keep documentation local to this repository. Registration in the workspace does not require building or executing patches.
 
 All Android targets belong to this one repository and workspace submodule. Chrome
