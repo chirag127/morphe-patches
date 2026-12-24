@@ -271,7 +271,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [AdoboColorizeCommentIndentLines (STUB)](#adobocolorizecommentindentlines-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.reddit.frontpage. |  |
+| AdoboColorizeCommentIndentLines (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.reddit.frontpage. |  |
 
 </details>
 
@@ -281,7 +281,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [AmazonShoppingRemoveSponsoredProducts (STUB)](#amazonshoppingremovesponsoredproducts-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on in.amazon.mShop.android.shopping. |  |
+| AmazonShoppingRemoveSponsoredProducts (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on in.amazon.mShop.android.shopping. |  |
 
 </details>
 
@@ -296,10 +296,10 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Android autofill](#android-autofill) | Allows Google's system autofill service in regular tabs only. Enable Autofill using another service in Chrome settings. Android autofill is disabled in Incognito. |  |
-| [Chrome customization](#chrome-customization) | Morphe settings, Incognito toolbar switch, remembered browsing mode, black theme and true bottom controls. |  |
-| [MicroG sign-in](#microg-sign-in) | Routes Chrome account sign-in through Morphe MicroG. Requires separate account setup in Morphe settings. |  |
-| [Separate Chrome Morphe installation](#separate-chrome-morphe-installation) | Installs as Chrome Morphe alongside stock Chrome. Exact-build only. |  |
+| Android autofill | Allows Google's system autofill service in regular tabs only. Enable Autofill using another service in Chrome settings. Android autofill is disabled in Incognito. |  |
+| Chrome customization | Morphe settings, Incognito toolbar switch, remembered browsing mode, black theme and true bottom controls. |  |
+| MicroG sign-in | Routes Chrome account sign-in through Morphe MicroG. Requires separate account setup in Morphe settings. |  |
+| Separate Chrome Morphe installation | Installs as Chrome Morphe alongside stock Chrome. Exact-build only. |  |
 
 </details>
 
@@ -309,8 +309,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [DuolingoStreakShieldSpoof (STUB)](#duolingostreakshieldspoof-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.duolingo. |  |
-| [DuolingoSuperMaxUnlock (STUB)](#duolingosupermaxunlock-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.duolingo. |  |
+| DuolingoStreakShieldSpoof (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.duolingo. |  |
+| DuolingoSuperMaxUnlock (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.duolingo. |  |
 
 </details>
 
@@ -320,7 +320,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [FacebookRemoveSponsoredPosts (STUB)](#facebookremovesponsoredposts-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.facebook.katana. |  |
+| FacebookRemoveSponsoredPosts (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.facebook.katana. |  |
 
 </details>
 
@@ -330,11 +330,11 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [GitHub — AMOLED comment surface (STUB)](#github-amoled-comment-surface-stub) | STUB: extend AMOLED theme to comment-card backgrounds. Depends on base AMOLED patch; ViewHolder fingerprints pending. |  |
-| [GitHub — AMOLED dark theme (STUB)](#github-amoled-dark-theme-stub) | STUB: rewrite dark-theme backgrounds to true-black #000000. Resource-XML overrides pending; see file-level TODO. |  |
-| [GitHub — all patches](#github-all-patches) | Enables AMOLED theme + comment surface + telemetry strip. Water-only; no behavior or network changes. |  |
-| [GitHub — extended comment UX (STUB)](#github-extended-comment-ux-stub) | STUB placeholder for opt-in comment-UX enhancements (reactions summary, author-association badge, etc.). No behavior/network changes. |  |
-| [GitHub — telemetry strip (STUB)](#github-telemetry-strip-stub) | STUB: no-op Firebase Analytics logEvent/setUserProperty/setUserId. No network interception; water-only. |  |
+| GitHub — AMOLED comment surface (STUB) | STUB: extend AMOLED theme to comment-card backgrounds. Depends on base AMOLED patch; ViewHolder fingerprints pending. |  |
+| GitHub — AMOLED dark theme (STUB) | STUB: rewrite dark-theme backgrounds to true-black #000000. Resource-XML overrides pending; see file-level TODO. |  |
+| GitHub — all patches | Enables AMOLED theme + comment surface + telemetry strip. Water-only; no behavior or network changes. |  |
+| GitHub — extended comment UX (STUB) | STUB placeholder for opt-in comment-UX enhancements (reactions summary, author-association badge, etc.). No behavior/network changes. |  |
+| GitHub — telemetry strip (STUB) | STUB: no-op Firebase Analytics logEvent/setUserProperty/setUserId. No network interception; water-only. |  |
 
 </details>
 
@@ -344,9 +344,9 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Google News — all patches](#google-news-all-patches) | Enables every atomic Google News patch above. Toggle individual patches to opt out. |  |
-| [Google News — hide sponsored article cards (STUB)](#google-news-hide-sponsored-article-cards-stub) | STUB: hide SPONSORED_ARTICLE_AD feed cards. Fingerprints not yet authored. |  |
-| [Google News — remove ads (STUB)](#google-news-remove-ads-stub) | STUB: no-op ad-loader init methods for the news feed. Fingerprints not yet authored. |  |
+| Google News — all patches | Enables every atomic Google News patch above. Toggle individual patches to opt out. |  |
+| Google News — hide sponsored article cards (STUB) | STUB: hide SPONSORED_ARTICLE_AD feed cards. Fingerprints not yet authored. |  |
+| Google News — remove ads (STUB) | STUB: no-op ad-loader init methods for the news feed. Fingerprints not yet authored. |  |
 
 </details>
 
@@ -356,8 +356,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [GoogleMapsAdStripDirections (STUB)](#googlemapsadstripdirections-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.apps.maps. |  |
-| [GoogleMapsHideSponsoredPOIs (STUB)](#googlemapshidesponsoredpois-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.apps.maps. |  |
+| GoogleMapsAdStripDirections (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.apps.maps. |  |
+| GoogleMapsHideSponsoredPOIs (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.apps.maps. |  |
 
 </details>
 
@@ -367,7 +367,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [InstagramHideReelsCompletely (STUB)](#instagramhidereelscompletely-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.instagram.android. |  |
+| InstagramHideReelsCompletely (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.instagram.android. |  |
 
 </details>
 
@@ -377,7 +377,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [LinkedInRemovePromotedPosts (STUB)](#linkedinremovepromotedposts-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.linkedin.android. |  |
+| LinkedInRemovePromotedPosts (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.linkedin.android. |  |
 
 </details>
 
@@ -387,8 +387,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [MoonReaderObsidianExport (STUB)](#moonreaderobsidianexport-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.flyersoft.moonreaderp. |  |
-| [MoonReaderReadingTimeTracker (STUB)](#moonreaderreadingtimetracker-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.flyersoft.moonreaderp. |  |
+| MoonReaderObsidianExport (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.flyersoft.moonreaderp. |  |
+| MoonReaderReadingTimeTracker (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.flyersoft.moonreaderp. |  |
 
 </details>
 
@@ -398,8 +398,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [PikoInlineThreadExpansion (STUB)](#pikoinlinethreadexpansion-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.twitter.android. |  |
-| [PikoQuoteTweetWithoutRetweet (STUB)](#pikoquotetweetwithoutretweet-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.twitter.android. |  |
+| PikoInlineThreadExpansion (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.twitter.android. |  |
+| PikoQuoteTweetWithoutRetweet (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.twitter.android. |  |
 
 </details>
 
@@ -414,7 +414,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Pixel Recorder unlock (Poco F7)](#pixel-recorder-unlock-poco-f7) | Legacy Recorder 1.1.289058594 only: replace its Pixel startup requirement with a microphone check. Device feature acceptance is experimental. |  |
+| Pixel Recorder unlock (Poco F7) | Legacy Recorder 1.1.289058594 only: replace its Pixel startup requirement with a microphone check. Device feature acceptance is experimental. |  |
 
 </details>
 
@@ -424,7 +424,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Pixel Screenshots unlock (Poco F7) — EXPERIMENTAL](#pixel-screenshots-unlock-poco-f7-experimental) | Bypass in-APK Pixel-only gates on Pixel Screenshots. AI indexing (on-device Gemini Nano) requires Tensor G3+ and will not work on Snapdragon. |  |
+| Pixel Screenshots unlock (Poco F7) — EXPERIMENTAL | Bypass in-APK Pixel-only gates on Pixel Screenshots. AI indexing (on-device Gemini Nano) requires Tensor G3+ and will not work on Snapdragon. |  |
 
 </details>
 
@@ -434,7 +434,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Pixel Studio unlock (Poco F7)](#pixel-studio-unlock-poco-f7) | Bypass in-APK Pixel-only gates on Poco F7. Uses narrowed fingerprints to avoid lifecycle-callback match. Server-side Play Integrity NOT bypassed. |  |
+| Pixel Studio unlock (Poco F7) | Bypass in-APK Pixel-only gates on Poco F7. Uses narrowed fingerprints to avoid lifecycle-callback match. Server-side Play Integrity NOT bypassed. |  |
 
 </details>
 
@@ -444,7 +444,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Pixel Weather unlock (Poco F7)](#pixel-weather-unlock-poco-f7) | Bypass in-APK Pixel-only gates on Pixel Weather for non-Pixel devices. |  |
+| Pixel Weather unlock (Poco F7) | Bypass in-APK Pixel-only gates on Pixel Weather for non-Pixel devices. |  |
 
 </details>
 
@@ -454,8 +454,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [PrimeVideoRegionUnlock (STUB)](#primevideoregionunlock-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.amazon.avod.thirdpartyclient. |  |
-| [PrimeVideoRemoveFreeTierAds (STUB)](#primevideoremovefreetierads-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.amazon.avod.thirdpartyclient. |  |
+| PrimeVideoRegionUnlock (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.amazon.avod.thirdpartyclient. |  |
+| PrimeVideoRemoveFreeTierAds (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.amazon.avod.thirdpartyclient. |  |
 
 </details>
 
@@ -465,8 +465,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [SnapchatRemoveAds (STUB)](#snapchatremoveads-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.snapchat.android. |  |
-| [SnapchatSaveWithoutNotif (STUB)](#snapchatsavewithoutnotif-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.snapchat.android. |  |
+| SnapchatRemoveAds (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.snapchat.android. |  |
+| SnapchatSaveWithoutNotif (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.snapchat.android. |  |
 
 </details>
 
@@ -476,8 +476,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [SpotifyNoAds (STUB)](#spotifynoads-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.spotify.music. |  |
-| [SpotifyPremiumUnlock (STUB)](#spotifypremiumunlock-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.spotify.music. |  |
+| SpotifyNoAds (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.spotify.music. |  |
+| SpotifyPremiumUnlock (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.spotify.music. |  |
 
 </details>
 
@@ -487,8 +487,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [ThreadsDistractionFree (STUB)](#threadsdistractionfree-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.instagram.barcelona. |  |
-| [ThreadsNoAds (STUB)](#threadsnoads-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.instagram.barcelona. |  |
+| ThreadsDistractionFree (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.instagram.barcelona. |  |
+| ThreadsNoAds (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.instagram.barcelona. |  |
 
 </details>
 
@@ -498,7 +498,7 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [TikTokIndiaRegionUnlock (STUB)](#tiktokindiaregionunlock-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.zhiliaoapp.musically. |  |
+| TikTokIndiaRegionUnlock (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.zhiliaoapp.musically. |  |
 
 </details>
 
@@ -508,26 +508,26 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Truecaller — GMS sign-in bypass](#truecaller-gms-sign-in-bypass) | Forces SMS-based OTP verification instead of GMS SmsRetriever, fixing sign-in on re-signed APKs. |  |
-| [Truecaller — Google Drive sync fix (STUB)](#truecaller-google-drive-sync-fix-stub) | STUB (requires MicroG-RE): restore Google Drive backup / sync on re-signed APKs. Fingerprints not yet discovered. |  |
-| [Truecaller — Premium unlock](#truecaller-premium-unlock) | Unlocks premium features (GOLD tier + all features + block server revocation + block expired-notification worker). |  |
-| [Truecaller — all patches](#truecaller-all-patches) | Enables every atomic Truecaller patch above. Toggle individual patches to opt out. |  |
-| [Truecaller — disable contact upload (STUB)](#truecaller-disable-contact-upload-stub) | STUB: prevent local contact book from being uploaded to Truecaller servers. Fingerprints not yet discovered. |  |
-| [Truecaller — disable telemetry](#truecaller-disable-telemetry) | Disables AppStartTracker and other telemetry points. |  |
-| [Truecaller — disable update check](#truecaller-disable-update-check) | Disables the in-app update check / update nag. |  |
-| [Truecaller — hide Assistant tab](#truecaller-hide-assistant-tab) | Hides the Assistant tab from the bottom navigation bar. |  |
-| [Truecaller — hide Family Protection button](#truecaller-hide-family-protection-button) | Hides the Family Protection button from the bottom navigation bar. |  |
-| [Truecaller — hide Get Premium banners](#truecaller-hide-get-premium-banners) | Immediately finishes the full-screen paywall activity so promotional banners never render. |  |
-| [Truecaller — hide Premium from settings](#truecaller-hide-premium-from-settings) | Hides the Premium options from the settings and user details pages. |  |
-| [Truecaller — hide Premium tab](#truecaller-hide-premium-tab) | Hides the Premium tab from the bottom navigation bar. |  |
-| [Truecaller — hide Premium upgrade UI](#truecaller-hide-premium-upgrade-ui) | Kills paywall activity onCreate as a safety-net when Premium unlock is enabled. |  |
-| [Truecaller — hide Scams tab](#truecaller-hide-scams-tab) | Hides the Scams tab from the bottom navigation bar. |  |
-| [Truecaller — mock Premium badge only](#truecaller-mock-premium-badge-only) | Paints the Premium badge in UI without unlocking features (cosmetic-only variant of Premium unlock). |  |
-| [Truecaller — region unlock (STUB)](#truecaller-region-unlock-stub) | STUB: unlock region-locked features. Fingerprints not yet discovered. |  |
-| [Truecaller — remove Premium UI (nav drawer + tab)](#truecaller-remove-premium-ui-nav-drawer-tab) | Hides bottom-nav Premium tab + PremiumNavDrawerItemView (sets GONE in onAttachedToWindow). |  |
-| [Truecaller — remove ads](#truecaller-remove-ads) | No-ops after-call ad update sites (Lcom/truecaller/acs/ui/baz;->Rh and Ltw1/f;->Th). |  |
-| [Truecaller — strip outbound SMS watermark (STUB)](#truecaller-strip-outbound-sms-watermark-stub) | STUB: remove the "Sent via Truecaller" trailer from outbound SMS. Fingerprints not yet discovered. |  |
-| [Truecaller — strip third-party analytics + ad SDKs](#truecaller-strip-third-party-analytics-ad-sdks) | No-ops third-party telemetry, ad-network, and tracking SDK init calls (Clarity, CleverTap, AppsFlyer, Moloco, HMS, Freshchat, InMobi, Appnext, Vungle, Fyber, Mintegral, IronSource, HyBid, MLKit, Presence stream). |  |
+| Truecaller — GMS sign-in bypass | Forces SMS-based OTP verification instead of GMS SmsRetriever, fixing sign-in on re-signed APKs. |  |
+| Truecaller — Google Drive sync fix (STUB) | STUB (requires MicroG-RE): restore Google Drive backup / sync on re-signed APKs. Fingerprints not yet discovered. |  |
+| Truecaller — Premium unlock | Unlocks premium features (GOLD tier + all features + block server revocation + block expired-notification worker). |  |
+| Truecaller — all patches | Enables every atomic Truecaller patch above. Toggle individual patches to opt out. |  |
+| Truecaller — disable contact upload (STUB) | STUB: prevent local contact book from being uploaded to Truecaller servers. Fingerprints not yet discovered. |  |
+| Truecaller — disable telemetry | Disables AppStartTracker and other telemetry points. |  |
+| Truecaller — disable update check | Disables the in-app update check / update nag. |  |
+| Truecaller — hide Assistant tab | Hides the Assistant tab from the bottom navigation bar. |  |
+| Truecaller — hide Family Protection button | Hides the Family Protection button from the bottom navigation bar. |  |
+| Truecaller — hide Get Premium banners | Immediately finishes the full-screen paywall activity so promotional banners never render. |  |
+| Truecaller — hide Premium from settings | Hides the Premium options from the settings and user details pages. |  |
+| Truecaller — hide Premium tab | Hides the Premium tab from the bottom navigation bar. |  |
+| Truecaller — hide Premium upgrade UI | Kills paywall activity onCreate as a safety-net when Premium unlock is enabled. |  |
+| Truecaller — hide Scams tab | Hides the Scams tab from the bottom navigation bar. |  |
+| Truecaller — mock Premium badge only | Paints the Premium badge in UI without unlocking features (cosmetic-only variant of Premium unlock). |  |
+| Truecaller — region unlock (STUB) | STUB: unlock region-locked features. Fingerprints not yet discovered. |  |
+| Truecaller — remove Premium UI (nav drawer + tab) | Hides bottom-nav Premium tab + PremiumNavDrawerItemView (sets GONE in onAttachedToWindow). |  |
+| Truecaller — remove ads | No-ops after-call ad update sites (Lcom/truecaller/acs/ui/baz;->Rh and Ltw1/f;->Th). |  |
+| Truecaller — strip outbound SMS watermark (STUB) | STUB: remove the "Sent via Truecaller" trailer from outbound SMS. Fingerprints not yet discovered. |  |
+| Truecaller — strip third-party analytics + ad SDKs | No-ops third-party telemetry, ad-network, and tracking SDK init calls (Clarity, CleverTap, AppsFlyer, Moloco, HMS, Freshchat, InMobi, Appnext, Vungle, Fyber, Mintegral, IronSource, HyBid, MLKit, Presence stream). |  |
 
 </details>
 
@@ -537,8 +537,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [WhatsAppDualAccount (STUB)](#whatsappdualaccount-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.whatsapp. |  |
-| [WhatsAppReadReceiptSpoof (STUB)](#whatsappreadreceiptspoof-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.whatsapp. |  |
+| WhatsAppDualAccount (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.whatsapp. |  |
+| WhatsAppReadReceiptSpoof (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.whatsapp. |  |
 
 </details>
 
@@ -548,8 +548,8 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [YouTubeDislikeAutoNext (STUB)](#youtubedislikeautonext-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.youtube. |  |
-| [YouTubeLikeAutoNext (STUB)](#youtubelikeautonext-stub) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.youtube. |  |
+| YouTubeDislikeAutoNext (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.youtube. |  |
+| YouTubeLikeAutoNext (STUB) | STUB placeholder. Real behavior authored after disassemble.yml runs on com.google.android.youtube. |  |
 
 </details>
 
@@ -559,9 +559,9 @@ Generated from the compiled bundle during release; inclusion is not device accep
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Force hasSystemFeature true (narrow)](#force-hassystemfeature-true-narrow) | Return true from public static boolean methods calling PackageManager.hasSystemFeature with a String arg. Narrow-scoped to avoid lifecycle callbacks. |  |
-| [Spoof Pixel model check (narrow)](#spoof-pixel-model-check-narrow) | In-APK utility methods checking Pixel model return true. Narrow-scoped to avoid lifecycle callbacks. |  |
-| [Strip root detection (narrow)](#strip-root-detection-narrow) | Force public static boolean methods referencing "Magisk" to return false. Narrow-scoped. |  |
+| Force hasSystemFeature true (narrow) | Return true from public static boolean methods calling PackageManager.hasSystemFeature with a String arg. Narrow-scoped to avoid lifecycle callbacks. |  |
+| Spoof Pixel model check (narrow) | In-APK utility methods checking Pixel model return true. Narrow-scoped to avoid lifecycle callbacks. |  |
+| Strip root detection (narrow) | Force public static boolean methods referencing "Magisk" to return false. Narrow-scoped. |  |
 
 </details>
 
